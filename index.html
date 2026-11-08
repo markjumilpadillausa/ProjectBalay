@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="ProjectBalay">
 <style>
 :root{--bg:#eef1ee;--surface:#fff;--surface2:#f5f8f6;--fg:#14211e;--muted:#52615d;--line:#cfd8d4;--pine:#0e5c4c;--pine2:#0a4337;--onpine:#fff;--gold:#e9a712;--ok:#157a43;--okbg:#e2f3e9;--warn:#a5340f;--warnbg:#fde9e1;
---s1:#2b67d6;--s2:#c9650f;--s3:#8446c9;--lo:#dff3e6;--lofg:#0d5a30;--sky1:#7fb9ee;--sky2:#e9f5fc;--label-bg:rgba(255,255,255,.88);--shadow:0 1px 2px rgba(20,33,30,.08),0 8px 24px -12px rgba(20,33,30,.25)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1514;--surface:#18201f;--surface2:#1d2726;--fg:#e8efec;--muted:#9fb0aa;--line:#2f3c39;--pine:#43b89d;--pine2:#2e9a82;--onpine:#06231c;--okbg:#12301f;--warnbg:#3a1d14;--warn:#ff9b7a;--s1:#78a4ff;--s2:#f0a052;--s3:#c79bff;--lo:#173a27;--lofg:#7fe3a8;--label-bg:rgba(24,32,31,.88);--shadow:0 8px 24px -12px rgba(0,0,0,.6)}}
-:root[data-theme="dark"]{--bg:#0f1514;--surface:#18201f;--surface2:#1d2726;--fg:#e8efec;--muted:#9fb0aa;--line:#2f3c39;--pine:#43b89d;--pine2:#2e9a82;--onpine:#06231c;--okbg:#12301f;--warnbg:#3a1d14;--warn:#ff9b7a;--s1:#78a4ff;--s2:#f0a052;--s3:#c79bff;--lo:#173a27;--lofg:#7fe3a8;--label-bg:rgba(24,32,31,.88);--shadow:0 8px 24px -12px rgba(0,0,0,.6)}
+--s1:#2b67d6;--s2:#c9650f;--s3:#8446c9;--s4:#c2185b;--s5:#00897b;--s6:#8d6e63;--s7:#a08400;--s8:#546e7a;--lo:#dff3e6;--lofg:#0d5a30;--sky1:#7fb9ee;--sky2:#e9f5fc;--label-bg:rgba(255,255,255,.88);--shadow:0 1px 2px rgba(20,33,30,.08),0 8px 24px -12px rgba(20,33,30,.25)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1514;--surface:#18201f;--surface2:#1d2726;--fg:#e8efec;--muted:#9fb0aa;--line:#2f3c39;--pine:#43b89d;--pine2:#2e9a82;--onpine:#06231c;--okbg:#12301f;--warnbg:#3a1d14;--warn:#ff9b7a;--s1:#78a4ff;--s2:#f0a052;--s3:#c79bff;--s4:#ff7fb0;--s5:#4dd0c0;--s6:#cfa99a;--s7:#e8c53a;--s8:#9db4c0;--lo:#173a27;--lofg:#7fe3a8;--label-bg:rgba(24,32,31,.88);--shadow:0 8px 24px -12px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#0f1514;--surface:#18201f;--surface2:#1d2726;--fg:#e8efec;--muted:#9fb0aa;--line:#2f3c39;--pine:#43b89d;--pine2:#2e9a82;--onpine:#06231c;--okbg:#12301f;--warnbg:#3a1d14;--warn:#ff9b7a;--s1:#78a4ff;--s2:#f0a052;--s3:#c79bff;--s4:#ff7fb0;--s5:#4dd0c0;--s6:#cfa99a;--s7:#e8c53a;--s8:#9db4c0;--lo:#173a27;--lofg:#7fe3a8;--label-bg:rgba(24,32,31,.88);--shadow:0 8px 24px -12px rgba(0,0,0,.6)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 body.lock{overflow:hidden}
@@ -101,7 +101,7 @@ main>section{display:flex;flex-direction:column;gap:16px}
 .phchip.st-done::after,.phchip.st-build::after,.phchip.st-buy::after{content:'';position:absolute;right:10px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
 .phchip.st-done::after{background:var(--ok)}.phchip.st-build::after{background:var(--s2)}
 .mtools{display:flex;gap:10px;align-items:center}.mtools input{max-width:300px}
-.mhead,.mrow{display:grid;grid-template-columns:minmax(150px,2.1fr) minmax(120px,1.8fr) 56px 66px 90px repeat(3,minmax(90px,1fr)) minmax(120px,1.2fr) 100px 100px 70px;gap:8px;align-items:center}
+.mhead,.mrow{display:grid;grid-template-columns:minmax(150px,2.1fr) minmax(120px,1.8fr) 56px 66px 90px repeat(var(--ns,3),minmax(90px,1fr)) minmax(120px,1.2fr) 100px 100px 70px;gap:8px;align-items:center}
 .mhead{font-size:12px;font-weight:700;color:var(--muted);padding:0 12px}
 .mhead .h-p.s1{color:var(--s1)}.mhead .h-p.s2{color:var(--s2)}.mhead .h-p.s3{color:var(--s3)}
 #mlist{display:flex;flex-direction:column;gap:8px}
@@ -263,6 +263,28 @@ html,body{margin:0}
 .sh-head>span{border-left:.5mm solid #000!important}.sh-head>span:first-child{border-left:0!important}
 .sheet{border-radius:0!important;box-shadow:none!important;animation:none!important}
 .sh-prep{margin-top:2mm;align-items:flex-end;gap:8mm}.sh-prep span:first-child{flex:1}.sh-prep span:first-child .ln{width:calc(100% - 28mm)}.sh-prep .ln.s{width:42mm}
+.s4 .badge,.badge.s4,.supcard.s4 .badge,.listcard.s4 .badge{background:var(--s4)}.supin.s4{border-left-color:var(--s4)}.mhead .h-p.s4,.tbl th.s4{color:var(--s4)}.supcard.s4{border-top-color:var(--s4)}.supcard.s4 .meter i{background:var(--s4)}.listcard.s4{border-left-color:var(--s4)}
+.s5 .badge,.badge.s5,.supcard.s5 .badge,.listcard.s5 .badge{background:var(--s5)}.supin.s5{border-left-color:var(--s5)}.mhead .h-p.s5,.tbl th.s5{color:var(--s5)}.supcard.s5{border-top-color:var(--s5)}.supcard.s5 .meter i{background:var(--s5)}.listcard.s5{border-left-color:var(--s5)}
+.s6 .badge,.badge.s6,.supcard.s6 .badge,.listcard.s6 .badge{background:var(--s6)}.supin.s6{border-left-color:var(--s6)}.mhead .h-p.s6,.tbl th.s6{color:var(--s6)}.supcard.s6{border-top-color:var(--s6)}.supcard.s6 .meter i{background:var(--s6)}.listcard.s6{border-left-color:var(--s6)}
+.s7 .badge,.badge.s7,.supcard.s7 .badge,.listcard.s7 .badge{background:var(--s7)}.supin.s7{border-left-color:var(--s7)}.mhead .h-p.s7,.tbl th.s7{color:var(--s7)}.supcard.s7{border-top-color:var(--s7)}.supcard.s7 .meter i{background:var(--s7)}.listcard.s7{border-left-color:var(--s7)}
+.s8 .badge,.badge.s8,.supcard.s8 .badge,.listcard.s8 .badge{background:var(--s8)}.supin.s8{border-left-color:var(--s8)}.mhead .h-p.s8,.tbl th.s8{color:var(--s8)}.supcard.s8{border-top-color:var(--s8)}.supcard.s8 .meter i{background:var(--s8)}.listcard.s8{border-left-color:var(--s8)}
+
+.supx{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;min-height:32px;min-width:32px;padding:0 6px;border-radius:8px;cursor:pointer}.supx:hover{color:var(--warn)}.supx.arm{background:var(--warn);color:#fff;font-size:12px;font-weight:700}
+.supadd{border:1.5px dashed var(--line);background:none;border-radius:12px;min-height:48px;font-weight:700;color:var(--pine);cursor:pointer}.supadd:hover{border-color:var(--pine)}
+.mgrid.wide{overflow-x:auto}@media (min-width:1001px){.mgrid.wide .mhead,.mgrid.wide #mlist{min-width:calc(1060px + var(--ns)*100px)}}
+.cmpview{margin:12px 0}.cmpview button{flex:1}
+.cov{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap}.cov.ok{background:var(--okbg);color:var(--lofg)}.cov.mid{background:#fff1cc;color:#7a5200}.cov.low{background:var(--warnbg);color:var(--warn)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cov.mid{background:#3b3010;color:#ffd666}}:root[data-theme="dark"] .cov.mid{background:#3b3010;color:#ffd666}
+.warnt{color:var(--warn);font-weight:700}small.warnt{font-weight:600}
+.bidtbl tr.win td{background:var(--lo)}.crown{white-space:nowrap}
+.mixhero{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center}.mixhero .mixmeta{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.tbl tr.nop td{background:var(--surface2)}.tbl tr.tot td{border-top:2px solid var(--fg)}
+.winner .warnt{color:#ffe3a6}
+.post.tall circle{fill:var(--gold)}.post.tall text{fill:#1b2a26}.post.low circle{fill:var(--fg)}
+.roofarrow{stroke:var(--gold);stroke-width:1.8;stroke-dasharray:3 2;pointer-events:none}.roofhead{fill:var(--gold);pointer-events:none}.rtag{font-size:3px;fill:var(--muted);font-weight:700}
+.roofcard h3{margin-top:0}.rlist{margin:6px 0 0;padding-left:20px}.rlist li{margin:6px 0}
+.posttbl{width:100%;border-collapse:collapse;margin:8px 0}.posttbl th,.posttbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.posttbl td.tl{font-weight:800}.posttbl .hi{color:var(--pine)}.posttbl .lo{color:var(--s2)}
 
 </style>
 </head>
@@ -321,9 +343,30 @@ html,body{margin:0}
           <label class="fld">Line up a string<select id="lineSel"><option value="none">Off</option><option value="long">Long walls (north and south)</option><option value="end">End walls (east and west)</option></select></label>
           <p id="lineStat" class="ls" aria-live="polite"></p>
           <p id="roomInfo" class="meta">Tap a room on the plan to read about it.</p>
-          <p class="meta"><b>Posts</b> go around the house from the north east corner. 1 north east corner, 2 middle of the north wall, 3 north west corner by the door, 4 south west corner, 5 middle of the south wall, 6 south east corner.</p>
+          <p class="meta"><b>Posts</b> go around the house from the north east corner. 1 north east corner, 2 middle of the north wall, 3 north west corner by the door, 4 south west corner, 5 middle of the south wall, 6 south east corner. The gold posts on the north side are tall. The dark posts on the south side are low.</p>
         </div>
       </div>
+    </div>
+    <div class="card roofcard">
+      <h3>Roof and post heights</h3>
+      <p class="meta">The roof has one slope. It is high on the north side and low on the south side, so the posts on the two sides are not the same height.</p>
+      <table class="posttbl">
+        <thead><tr><th>Posts</th><th>Side</th><th>Height above the floor</th></tr></thead>
+        <tbody>
+          <tr><td class="tl hi">1, 2 and 3</td><td>North wall, high side</td><td class="tl hi">3.8 m</td></tr>
+          <tr><td class="tl lo">4, 5 and 6</td><td>South wall, low side</td><td class="tl lo">2.7 m</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">The slope is about 10 degrees, a rise of 1.1 m across the 6 m width. The roof edge sticks out 0.9 m on the south, 0.4 m on the north, 0.8 m on the west end and 0.4 m on the east end.</p>
+      <h4>Why the low side faces south</h4>
+      <ul class="rlist">
+        <li><b>Sun.</b> Your lot is only 7.6 degrees north of the equator, so the sun stays close to overhead all year. It is in the southern sky for about 7 months, from September to March, and in the northern sky for about 5 months. The long south wall faces 204 degrees, so it gets the afternoon sun for most of the year. The north wall gets almost none.</li>
+        <li><b>Hot hours.</b> From 1 PM to 4 PM the west end wall takes the most sun, then the south wall. The north wall gets almost nothing and the east wall none. That is why the south edge is low with a deep overhang, and the west end has the longer overhang. At noon in December the 0.9 m overhang shades about 60 percent of the south wall. When the sun is higher it shades all of it.</li>
+        <li><b>Rain.</b> Rain comes through the year. The southwest monsoon, the habagat, usually brings the heavier rain from about June to October, and it hits the south wall. The low edge with its deep overhang sheds that rain away from the wall, and all the water runs to one gutter with a downspout at each end.</li>
+        <li><b>Wind and heat.</b> The high north side faces away from the habagat. The band of windows there stays dry, and wind passing over the roof pulls the hot air out through it. In the cooler northeast wind, the amihan, the same band lets the breeze through.</li>
+        <li><b>Strong wind.</b> A low slope roof is lifted most at the low windward edge and at the high edge. Tie the roof to the posts with straps and anchor bolts along both edges. Do not make the south overhang longer than 0.9 m without extra bracing.</li>
+      </ul>
+      <p class="meta">Move the sun in the 3D view and watch the south wall stay in shade under the roof. The carpenter should confirm the truss size and the footing of the tall posts.</p>
     </div>
     <div class="card sunpanel">
       <h3>Sun and rooms</h3>
@@ -345,7 +388,7 @@ html,body{margin:0}
   <b>ProjectBalay</b><br>
   A Family Project by Mark Jumil, Yda Jane and Mamang Judy<br>
   Balugo, Imelda, Zamboanga Sibugay<br>
-  Version 1.2.0, created October 24, 2026, updated November 2, 2026
+  Version 1.4.0, created October 24, 2026, updated November 8, 2026
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -396,7 +439,8 @@ html,body{margin:0}
     sun.shadow.bias = -0.0006;
     scene.add(sun);
 
-    var B = 0.12, H = 2.7, RISE = 1.3, HALF = 3, OV = 0.6, T = 0.15;
+    /* single slope roof: high on the north side (3.8 m), low on the south side (2.7 m). Overhangs: 0.9 m south, 0.4 m north, 0.8 m west end, 0.4 m east end */
+    var B = 0.12, H = 2.7, RISE = 1.1, HALF = 3, OVS = 0.9, OVN = 0.4, OVW = 0.8, OVE = 0.4, T = 0.15;
     var parts = [];
     /* the house is drawn in its own frame, then turned so the 8 m length runs east to west and the bedrooms face north */
     var house = new THREE.Group(); house.rotation.y = -Math.PI / 2; scene.add(house);
@@ -632,63 +676,62 @@ html,body{margin:0}
     wall('x', 1.5, -1, 1, 5, [{ c: -0.3, w: 0.9, t: 'arch' }]);
     wall('x', 1.5, 1, 3, 5, []);
 
-    /* posts and beams, built first */
+    /* posts and beams, built first. The three north posts are tall, the three south posts are low */
     var concrete = new THREE.MeshLambertMaterial({ color: 0xa7a59d });
     [[-3, -4], [3, -4], [-3, 4], [3, 4], [-3, 0], [3, 0]].forEach(function (p) {
-      box(2, p[0], (B + H) / 2, p[1], 0.28, B + H, 0.28, concrete, false);
+      var ph = p[0] < 0 ? B + H + RISE : B + H;
+      box(2, p[0], ph / 2, p[1], 0.28, ph, 0.28, concrete, false);
     });
     box(2, 0, B + H - 0.125, -4, 6.28, 0.25, 0.2, concrete, false);
     box(2, 0, B + H - 0.125, 4, 6.28, 0.25, 0.2, concrete, false);
     box(2, -3, B + H - 0.125, 0, 0.2, 0.25, 8.28, concrete, false);
     box(2, 3, B + H - 0.125, 0, 0.2, 0.25, 8.28, concrete, false);
+    box(2, -3, B + H + RISE - 0.125, 0, 0.2, 0.25, 8.28, concrete, false);   /* high beam on the north posts, carries the roof */
 
-    /* gable ends in ribbed metal cladding */
-    function gable(side, z, phase) {
+    /* triangles of ribbed metal cladding above the east and west end walls */
+    function endTri(z, phase) {
       var s = new THREE.Shape();
-      if (side < 0) { s.moveTo(-HALF, 0); s.lineTo(0, 0); s.lineTo(0, RISE); }
-      else { s.moveTo(0, 0); s.lineTo(HALF, 0); s.lineTo(0, RISE); }
-      s.closePath();
+      s.moveTo(-HALF, 0); s.lineTo(HALF, 0); s.lineTo(-HALF, RISE); s.closePath();
       var m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: T, bevelEnabled: false }), cladMat);
       m.position.set(0, B + H, z - T / 2);
       track(m, phase, false);
     }
-    gable(-1, -4, 3); gable(1, -4, 3); gable(-1, 4, 3); gable(1, 4, 3);
+    endTri(-4, 3); endTri(4, 3);
 
-    /* roof */
-    var eaveY = B + H - OV * RISE / HALF, ridgeY = B + H + RISE;
-    var run = HALF + OV, dy = ridgeY - eaveY, ang = Math.atan2(dy, run), slopeL = Math.sqrt(run * run + dy * dy);
-    function roof(side, z0, z1, phase) {
-      var depth = z1 - z0;
-      var g = new THREE.BoxGeometry(slopeL, 0.06, depth);
-      scaleUV(g, slopeL, 0.06, depth, slopeL, 0.9);
+    /* roof, one slope, going down toward the south */
+    var ang = Math.atan2(RISE, 2 * HALF), hspan = 2 * HALF + OVS + OVN, slopeL = hspan / Math.cos(ang), rcx = (OVS - OVN) / 2;
+    function yRoof(x) { return B + H + RISE - (x + HALF) * RISE / (2 * HALF); }
+    var zr0 = -4 - OVE, zr1 = 4 + OVW, rdepth = zr1 - zr0, rzc = (zr0 + zr1) / 2;
+    (function () {
+      var g = new THREE.BoxGeometry(slopeL, 0.06, rdepth);
+      scaleUV(g, slopeL, 0.06, rdepth, slopeL, 0.9);
       var m = new THREE.Mesh(g, roofMat);
-      m.position.set(side * run / 2, (eaveY + ridgeY) / 2 + 0.05, (z0 + z1) / 2);
-      m.rotation.z = side < 0 ? ang : -ang;
-      track(m, phase, true);
-      var cap = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, depth), capMat);
-      cap.position.set(side * 0.02, ridgeY + 0.1, (z0 + z1) / 2);
-      track(cap, phase, true);
-      [z0, z1].forEach(function (zz) {
+      m.position.set(rcx, yRoof(rcx) + 0.05, rzc); m.rotation.z = -ang;
+      track(m, 3, true);
+      var cap = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.08, rdepth), capMat);
+      cap.position.set(-HALF - OVN + 0.1, yRoof(-HALF - OVN) + 0.1, rzc);
+      track(cap, 3, true);
+      [zr0, zr1].forEach(function (zz) {
         var fa = new THREE.Mesh(new THREE.BoxGeometry(slopeL, 0.14, 0.03), fasciaMat);
-        fa.position.set(side * run / 2, (eaveY + ridgeY) / 2 + 0.0, zz);
-        fa.rotation.z = side < 0 ? ang : -ang;
-        track(fa, phase, true);
+        fa.position.set(rcx, yRoof(rcx), zz); fa.rotation.z = -ang;
+        track(fa, 3, true);
       });
-    }
-    roof(-1, -4.4, 4.4, 3);
-    roof(1, -4.4, 4.4, 3);
+    })();
+    /* one gutter on the low south side, a downspout at each end */
     var gutMat = new THREE.MeshLambertMaterial({ color: 0xeeeeea, side: THREE.DoubleSide });
     var pipeMat = new THREE.MeshLambertMaterial({ color: 0xe2e2dc });
-    [-1, 1].forEach(function (side) {
-      var gx = side * (run + 0.07);
-      var gut = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 8.9, 16, 1, true, -Math.PI / 2, Math.PI), gutMat);
-      gut.rotation.x = Math.PI / 2; gut.position.set(gx, eaveY - 0.01, 0); track(gut, 3, true);
+    (function () {
+      var gx = HALF + OVS + 0.07, eaveY = yRoof(HALF + OVS);
+      var gut = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, rdepth + 0.1, 16, 1, true, -Math.PI / 2, Math.PI), gutMat);
+      gut.rotation.x = Math.PI / 2; gut.position.set(gx, eaveY - 0.01, rzc); track(gut, 3, true);
       var dh = eaveY - 0.3;
-      var dp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, dh, 10), pipeMat);
-      dp.position.set(gx, 0.2 + dh / 2, 4.15); track(dp, 3, true);
-      var el = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.4, 10), pipeMat);
-      el.rotation.z = Math.PI / 2; el.position.set(gx + side * 0.2, 0.2, 4.15); track(el, 3, true);
-    });
+      [zr0 + 0.25, zr1 - 0.25].forEach(function (zz) {
+        var dp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, dh, 10), pipeMat);
+        dp.position.set(gx, 0.2 + dh / 2, zz); track(dp, 3, true);
+        var el = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.4, 10), pipeMat);
+        el.rotation.z = Math.PI / 2; el.position.set(gx + 0.2, 0.2, zz); track(el, 3, true);
+      });
+    })();
     var trussMat = new THREE.MeshLambertMaterial({ color: 0x4d555a });
     function bar(geo, x, y, z, rz) {
       var m = new THREE.Mesh(geo, trussMat);
@@ -697,10 +740,20 @@ html,body{margin:0}
     }
     [-3.7, -1.85, 0, 1.85, 3.7].forEach(function (z) {
       bar(new THREE.BoxGeometry(2 * HALF, 0.08, 0.08), 0, B + H + 0.04, z, 0);
-      bar(new THREE.BoxGeometry(slopeL, 0.08, 0.08), -run / 2, (eaveY + ridgeY) / 2 - 0.03, z, ang);
-      bar(new THREE.BoxGeometry(slopeL, 0.08, 0.08), run / 2, (eaveY + ridgeY) / 2 - 0.03, z, -ang);
-      bar(new THREE.BoxGeometry(0.06, RISE, 0.06), 0, B + H + RISE / 2, z, 0);
+      bar(new THREE.BoxGeometry(slopeL, 0.08, 0.08), rcx, yRoof(rcx) - 0.03, z, -ang);
+      bar(new THREE.BoxGeometry(0.06, RISE, 0.06), -HALF, B + H + RISE / 2, z, 0);
+      bar(new THREE.BoxGeometry(0.06, RISE / 2, 0.06), 0, B + H + RISE / 4, z, 0);
+      bar(new THREE.BoxGeometry(Math.hypot(HALF, RISE / 2), 0.06, 0.06), -HALF / 2, B + H + RISE / 4, z, Math.atan2(RISE / 2, HALF));
     });
+
+    /* a band of windows high on the north wall, between the wall top and the roof. Lets hot air out and north light in */
+    (function () {
+      var y0 = B + H + 0.05, y1 = B + H + RISE - 0.28, hh = y1 - y0, cy = (y0 + y1) / 2;
+      box(4, -HALF, y0 + 0.03, 0, 0.12, 0.06, 8.28, frameMat, false);
+      box(4, -HALF, y1 - 0.03, 0, 0.12, 0.06, 8.28, frameMat, false);
+      [-4, -2.67, -1.33, 0, 1.33, 2.67, 4].forEach(function (z) { box(4, -HALF, cy, z, 0.12, hh, 0.07, frameMat, false); });
+      box(4, -HALF, cy, 0, 0.06, hh - 0.1, 8.1, glassMat, false).castShadow = false;
+    })();
 
     /* labels */
     function mkLabel(text, x, y, z, phase, kind) {
@@ -716,8 +769,8 @@ html,body{margin:0}
       mkLabel('Old house', -11.5, 4.1, -1, 0, 'always'), mkLabel('Cable from old house', -6.2, 3.55, -0.9, 4, 'always'),
       mkLabel('National road 294\u00b0', -20, 1.2, -7, 0, 'always'), mkLabel('Municipal road 204\u00b0', 9, 1.2, 17, 0, 'always'),
       mkLabel('Neighbor house 111\u00b0', 17, 4.3, -1, 0, 'always'), mkLabel('Market direction 21\u00b0', -3, 1.5, -26, 0, 'always'),
-      mkLabel('North', 5.1, 0.6, 7.3, 0, 'always'), mkLabelH('Rain gutter', 3.7, 2.9, -2, 3, 'always'),
-      mkLabelH('Concrete beam', -3, 2.62, -2.2, 2, 'walk'), mkLabelH('Concrete post', -3, 1.5, 0, 2, 'walk'), mkLabelH('Roof frame', 0, 3.45, -1.85, 3, 'walk')
+      mkLabel('North', 5.1, 0.6, 7.3, 0, 'always'), mkLabelH('Rain gutter, low side 2.7 m', 4.2, 2.6, -2, 3, 'always'), mkLabelH('High side 3.8 m', -3.5, 4.15, -2, 3, 'always'),
+      mkLabelH('Concrete beam', -3, 2.62, -2.2, 2, 'walk'), mkLabelH('Concrete post', -3, 1.5, 0, 2, 'walk'), mkLabelH('Roof frame', 0, 3.5, -1.85, 3, 'walk')
     ];
 
     /* state and controls */
@@ -741,9 +794,9 @@ html,body{margin:0}
     var spotsEl = document.getElementById('spots');
     spotsEl.innerHTML = SPOTS.map(function (s, i) { return '<button type="button" data-spot="' + i + '" aria-pressed="false">' + s.label + '</button>'; }).join('');
     var captions = {
-      2: 'Phase 2. The concrete posts and the beams on top. Six posts are drawn: four at the corners and one in the middle of each long side.',
-      3: 'Phase 3. The roof over the whole house, with ribbed metal cladding on the gable ends and a rain gutter on both long sides. There are no walls yet.',
-      4: "Phase 4. Walls, doors and windows of Mamang Judy's room and the CR, with the septic tank, the floor and the electric cable from the old house. Mamang Judy can move in.",
+      2: 'Phase 2. The concrete posts and the beams on top. The three posts on the north side are tall, 3.8 m, and the three on the south side are low, 2.7 m, so the roof can slope down to the south.',
+      3: 'Phase 3. A single slope roof, high on the north side and low on the south side. Rain runs to one gutter on the south, with a downspout at each end. Ribbed metal cladding closes the east and west ends. There are no walls yet.',
+      4: "Phase 4. Walls, doors and windows of Mamang Judy's room and the CR, with the septic tank, the floor and the electric cable from the old house. A band of windows high on the north wall lets hot air out. Mamang Judy can move in.",
       5: 'Phase 5. The walls of the hall, sala and kitchen. The main door is on the north side. Only small windows face the afternoon sun at the west end.',
       6: "Phase 6 and later. Jumil's room and Yda Jane's room. The house is complete."
     };
@@ -916,10 +969,14 @@ html,body{margin:0}
     }
     function sunDirOf(sn) { var mb = sn.az - NORTH; return new THREE.Vector3(Math.sin(mb) * Math.cos(sn.alt), Math.sin(sn.alt), -Math.cos(mb) * Math.cos(sn.alt)); }
     var FAC = { N: 24, S: 204, E: 114, W: 294 }, FACN = { N: 'north wall', S: 'south wall', E: 'east end wall', W: 'west end wall' };
+    var OVH = { S: [OVS, 0], N: [OVN, RISE], E: [OVE, RISE / 2], W: [OVW, RISE / 2] };
     function facStrength(f, sn) {
       if (sn.alt <= 0.05) return 0;
       var d = Math.abs(((sn.az / DEG - FAC[f]) + 540) % 360 - 180);
-      return d >= 90 ? 0 : Math.cos(sn.alt) * Math.cos(d * DEG);
+      if (d >= 90) return 0;
+      /* the roof overhang shades the top of the wall. Overhang in m, and how far the roof edge sits above the wall top */
+      var o = OVH[f], drop = o[0] * Math.tan(sn.alt) / Math.max(0.05, Math.cos(d * DEG)) - o[1], shade = Math.max(0, Math.min(1, drop / 2.82));
+      return Math.cos(sn.alt) * Math.cos(d * DEG) * (1 - shade);
     }
     var ROOMS = [
       { id: 'mom', name: "Mamang Judy's room", r: [-3, 0, -4, -1], ph: 4, size: '3.0 x 3.0 m, 9 sq m', f: ['N', 'E'], note: 'The coolest corner. Its walls face north and east.' },
@@ -1030,12 +1087,12 @@ html,body{margin:0}
     var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hv = { x: 0.5, y: 0.5, cx: 0, cy: 0, in: false, dirty: false }, parX = 0, parY = 0, tipTimer = null, downAt = null;
     function tagOf(m) {
       var g = m.geometry, mt = m.material;
-      if (mt === concrete) return (g.parameters && g.parameters.height > 2) ? { t: 'Concrete post', d: '0.28 x 0.28 m. Six posts hold up the whole roof. Phase 2.' } : { t: 'Concrete beam', d: 'Ties the posts together and carries the roof frame. Phase 2.' };
+      if (mt === concrete) return (g.parameters && g.parameters.height > 2) ? { t: g.parameters.height > 3 ? 'Tall concrete post, north side' : 'Low concrete post, south side', d: g.parameters.height > 3 ? '0.28 x 0.28 m and 3.8 m above the floor. The three north posts hold the high side of the roof. Phase 2.' : '0.28 x 0.28 m and 2.7 m above the floor. The three south posts hold the low side of the roof. Phase 2.' } : { t: 'Concrete beam', d: 'Ties the posts together and carries the roof frame. Phase 2.' };
       if (mt === roofMat) return { t: 'Roof sheets', d: 'Ribbed pre painted metal, 0.4 mm. Phase 3.' };
-      if (mt === cladMat) return { t: 'Gable end', d: 'Ribbed metal cladding. Phase 3.' };
-      if (mt === capMat) return { t: 'Ridge cap', d: 'Covers the top joint of the roof.' };
+      if (mt === cladMat) return { t: 'End triangle', d: 'Ribbed metal cladding above the east and west walls. Phase 3.' };
+      if (mt === capMat) return { t: 'High edge cap', d: 'Covers the top edge of the roof on the north side.' };
       if (mt === fasciaMat) return { t: 'Fascia board', d: 'Closes the roof edge.' };
-      if (mt === gutMat) return { t: 'Rain gutter', d: 'Runs along both long sides of the roof. Phase 3.' };
+      if (mt === gutMat) return { t: 'Rain gutter', d: 'One gutter on the low south side. It carries all the roof water to a downspout at each end. Phase 3.' };
       if (mt === pipeMat) return { t: 'Downspout', d: 'Carries the rain water down. Add a water drum if you want to keep it.' };
       if (mt === trussMat) return { t: 'Steel roof truss', d: 'Carries the purlins and the roofing. Phase 3.' };
       if (mt === wallMat || mt === cladWallMat || mt === plinthMat) return { t: 'Hollow block wall', d: '6 inch outside walls, 4 inch inside walls.', room: true };
@@ -1151,10 +1208,10 @@ html,body{margin:0}
     { id: 'kitchen', n: 'Kitchen', s: 'Kitchen', r: [0.5, 3, 1.5, 4], c: 'r7', note: '2.5 x 2.5 m. The west and south walls take the heat.' }
   ];
   var SIDES = {
-    N: { n: 'north long wall', b: 24, rooms: ["Mamang Judy's room", 'CR', 'Sala and the main door'] },
-    E: { n: 'east end wall', b: 114, rooms: ["Mamang Judy's room", "Jumil's room"] },
-    S: { n: 'south long wall', b: 204, rooms: ["Jumil's room", "Yda Jane's room", 'Kitchen'] },
-    W: { n: 'west end wall', b: 294, rooms: ['Sala', 'Kitchen'] }
+    N: { n: 'north long wall', b: 24, roof: 'High side of the roof, 3.8 m. Tall posts and a high window band.', rooms: ["Mamang Judy's room", 'CR', 'Sala and the main door'] },
+    E: { n: 'east end wall', b: 114, roof: 'Roof overhang 0.4 m. The sun here is in the morning only.', rooms: ["Mamang Judy's room", "Jumil's room"] },
+    S: { n: 'south long wall', b: 204, roof: 'Low side of the roof, 2.7 m. Deep overhang 0.9 m, the rain gutter, low posts.', rooms: ["Jumil's room", "Yda Jane's room", 'Kitchen'] },
+    W: { n: 'west end wall', b: 294, roof: 'Roof overhang 0.8 m to shade the hot afternoon sun.', rooms: ['Sala', 'Kitchen'] }
   };
   var root = el('g', { id: 'planZoom' }, svg), rot = el('g', { id: 'planRot' }, root), labs = [];
   /* rooms */
@@ -1169,11 +1226,16 @@ html,body{margin:0}
   var dl = el('text', { x: -22, y: -27.2, 'class': 'tag door' }, rot); dl.textContent = 'Door'; labs.push({ e: dl, x: -22, y: -27.2 });
   /* posts, numbered clockwise from the north east corner */
   [[32, -24], [0, -24], [-32, -24], [-32, 24], [0, 24], [32, 24]].forEach(function (p, i) {
-    var g = el('g', { 'class': 'post' }, rot); el('circle', { cx: p[0], cy: p[1], r: 3.2 }, g);
+    var g = el('g', { 'class': 'post ' + (p[1] < 0 ? 'tall' : 'low') }, rot); el('circle', { cx: p[0], cy: p[1], r: p[1] < 0 ? 3.8 : 3.0 }, g);
     var t = el('text', { x: p[0], y: p[1] }, g); t.textContent = String(i + 1); labs.push({ e: t, x: p[0], y: p[1] });
   });
+  /* the roof slope: high on the north, low on the south */
+  el('line', { x1: 40, y1: -14, x2: 40, y2: 13, 'class': 'roofarrow' }, rot);
+  el('path', { d: 'M40 17 L37.2 11 L42.8 11 Z', 'class': 'roofhead' }, rot);
+  var rt = el('text', { x: 40, y: -18, 'class': 'rtag' }, rot); rt.textContent = 'High'; labs.push({ e: rt, x: 40, y: -18 });
+  var rb = el('text', { x: 40, y: 21, 'class': 'rtag' }, rot); rb.textContent = 'Low, rain'; labs.push({ e: rb, x: 40, y: 21 });
   /* wall names and compass letters */
-  [['North wall', 'faces 24°', 0, -33], ['South wall', 'faces 204°', 0, 36], ['East end', 'faces 114°', 50, 0], ['West end', 'faces 294°', -50, 0]].forEach(function (w) {
+  [['North wall, high 3.8 m', 'faces 24°', 0, -33], ['South wall, low 2.7 m', 'faces 204°', 0, 36], ['East end', 'faces 114°', 50, 0], ['West end', 'faces 294°', -50, 0]].forEach(function (w) {
     var t = el('text', { x: w[2], y: w[3], 'class': 'wl' }, rot); t.innerHTML = '<tspan x="' + w[2] + '" dy="0">' + w[0] + '</tspan><tspan x="' + w[2] + '" dy="3.6" class="sm">' + w[1] + '</tspan>'; labs.push({ e: t, x: w[2], y: w[3] });
   });
   [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) {
@@ -1203,7 +1265,7 @@ html,body{margin:0}
     var h = norm(cur), rd = Math.round(h);
     degTxt.textContent = rd + '° ' + dirWord(h); degEl.value = String(rd % 360);
     var rows = [['In front of you', h], ['On your right', h + 90], ['Behind you', h + 180], ['On your left', h - 90]].map(function (r) {
-      var s = SIDES[sideAt(norm(r[1]))]; return '<li><b>' + r[0] + '</b>' + s.n.charAt(0).toUpperCase() + s.n.slice(1) + '<small>' + s.rooms.join(', ') + '</small></li>';
+      var s = SIDES[sideAt(norm(r[1]))]; return '<li><b>' + r[0] + '</b>' + s.n.charAt(0).toUpperCase() + s.n.slice(1) + '<small>' + s.rooms.join(', ') + '</small><small>' + s.roof + '</small></li>';
     });
     info.innerHTML = rows.join('');
     var st = document.getElementById('lineStat'), v = lineSel.value;
@@ -1287,7 +1349,7 @@ html,body{margin:0}
   var API_URL = 'https://script.google.com/macros/s/AKfycbyPR9PbKBwn3XBEN0gl8odaQQclHvUEghEBactUv7qFH9OE8L_Lb4WAWJ8DPZ6axiQv/exec';          /* paste the Web app URL from Apps Script between the quotes */
   var DEMO = /*DEMO*/false;             /* the demo build keeps everything on this device only */
   var SEED = /*SEED*/null;              /* sample materials, only inside the demo build */
-  var VERSION = '1.2.0', CREATED = 'October 24, 2026', UPDATED = 'November 2, 2026';
+  var VERSION = '1.4.0', CREATED = 'October 24, 2026', UPDATED = 'November 8, 2026';
   var PEOPLE = [{ id: 'mark', name: 'Mark Jumil' }, { id: 'yda', name: 'Yda Jane' }];
   var TITLES = ['Post footings', 'Concrete posts and beams', 'Roof over the whole house', "Mamang Judy's room, CR, septic tank and floor", 'Hall, sala and kitchen', "Jumil's room and Yda Jane's room"];
   var STATUS = [['todo', 'Not started'], ['buy', 'Buying materials'], ['build', 'Building'], ['done', 'Done']];
@@ -1446,25 +1508,28 @@ html,body{margin:0}
   /* ===== materials, prices and money maths ===== */
   var cache = null;
   function items() {
-    return keys('i:').map(function (k) { var o = Object.assign({ k: k }, S.kv[k].v); if (!o.p || o.p.length < 3) o.p = [(o.p || [])[0] || '', (o.p || [])[1] || '', (o.p || [])[2] || '']; return o; })
+    return keys('i:').map(function (k) { var o = Object.assign({ k: k }, S.kv[k].v); var P = o.p || [], N = NS(); o.p = []; for (var z = 0; z < N; z++) o.p.push(P[z] == null ? '' : P[z]); return o; })
       .sort(function (a, b) { return (a.ph - b.ph) || (a.o - b.o) || (a.k < b.k ? -1 : 1); });
   }
   function allItems() { return cache || (cache = items()); }
   function phaseItems(ph) { return allItems().filter(function (it) { return it.ph === ph; }); }
+  function NS() { return Math.min(8, Math.max(1, Math.round(num(cfg('ns', 3))) || 3)); }
+  function SR() { var a = [], n = NS(); for (var i = 0; i < n; i++) a.push(i); return a; }
+  function zeros() { return SR().map(function () { return 0; }); }
   function supName(i) { return String(cfg('s' + (i + 1), 'Supplier ' + (i + 1))); }
   function basis() { return String(cfg('basis', 'e')); }
-  function basisName(b) { return b === 'e' ? 'the estimate' : b === 'best' ? 'the best mix' : supName(Number(b) - 1); }
+  function basisName(b) { return b === 'e' ? 'the estimate' : b === 'best' ? 'the cheapest of all stores' : supName(Number(b) - 1); }
   function matPct() { var m = num(cfg('mat', 70)); return Math.min(95, Math.max(5, m || 70)); }
   function isNA(x) { return String(x == null ? '' : x).trim().toUpperCase() === 'NA'; }
   function parsePrice(v) { v = String(v).trim(); if (!v) return ''; if (/^n\s*\/?\s*a$/i.test(v)) return 'NA'; var x = num(v.replace(/,/g, '')); return x > 0 ? x : ''; }
   function lowest(it) {
     var best = 0, idx = [];
-    for (var i = 0; i < 3; i++) { var x = num(it.p[i]); if (x > 0) { if (!best || x < best - 1e-9) { best = x; idx = [i]; } else if (Math.abs(x - best) < 1e-9) idx.push(i); } }
+    for (var i = 0, N = NS(); i < N; i++) { var x = num(it.p[i]); if (x > 0) { if (!best || x < best - 1e-9) { best = x; idx = [i]; } else if (Math.abs(x - best) < 1e-9) idx.push(i); } }
     return { price: best, idx: idx };
   }
   function priceFor(it, b) {
     var e = num(it.e);
-    if (b === '1' || b === '2' || b === '3') { var x = num(it.p[Number(b) - 1]); return x > 0 ? x : e; }
+    if (/^\d+$/.test(b)) { var x = num(it.p[Number(b) - 1]); return x > 0 ? x : e; }
     if (b === 'best') { var l = lowest(it); return l.price > 0 ? l.price : e; }
     return e;
   }
@@ -1473,17 +1538,32 @@ html,body{margin:0}
     var mp = matPct(), L = M * (100 - mp) / mp; return { M: M, L: L, F: F, T: M + L + F };
   }
   function totalsFor(list) {
-    var t = { est: 0, mix: 0, ft: [0, 0, 0], quoted: [0, 0, 0], missing: [0, 0, 0], wins: [0, 0, 0], compared: 0, n: 0, act: [] };
+    var t = { est: 0, mix: 0, ft: zeros(), fair: zeros(), qt: zeros(), quoted: zeros(), missing: zeros(), na: zeros(), wins: zeros(), cov: zeros(), compared: 0, n: 0, act: [] }, N = NS();
     list.forEach(function (it) {
       if (it.t === 'F') return;
       var q = num(it.q), e = num(it.e), nq = 0, low = lowest(it); t.n++; t.est += q * e;
-      for (var i = 0; i < 3; i++) { var x = num(it.p[i]); if (x > 0) { t.ft[i] += q * x; t.quoted[i]++; nq++; } else { t.ft[i] += q * e; t.missing[i]++; } }
+      for (var i = 0; i < N; i++) {
+        var x = num(it.p[i]);
+        if (x > 0) { t.ft[i] += q * x; t.qt[i] += q * x; t.quoted[i]++; nq++; }
+        else { t.ft[i] += q * e; t.missing[i]++; if (isNA(it.p[i])) t.na[i]++; }
+      }
       t.mix += q * (low.price > 0 ? low.price : e);
       if (nq >= 2) { t.compared++; low.idx.forEach(function (i) { t.wins[i]++; }); }
     });
-    t.act = [0, 1, 2].filter(function (i) { return t.quoted[i] > 0; });
+    SR().forEach(function (i) { t.cov[i] = t.n ? t.quoted[i] / t.n : 0; });
+    t.act = SR().filter(function (i) { return t.quoted[i] > 0; });
     return t;
   }
+  /* fair bid: suppliers that have almost all items (90 percent or more) are compared first; if none, 70 percent or more */
+  function bidWinner(t) {
+    var ths = [0.9, 0.7, 0.0001];
+    for (var k = 0; k < ths.length; k++) {
+      var pool = t.act.filter(function (i) { return t.cov[i] >= ths[k] - 1e-9; });
+      if (pool.length) { var w = pool[0]; pool.forEach(function (i) { if (t.ft[i] < t.ft[w] - 0.5) w = i; }); return { w: w, pool: pool, th: ths[k] }; }
+    }
+    return { w: -1, pool: [], th: 0 };
+  }
+  function covFlag(c) { return c >= 0.999 ? ['ok', 'Has all items'] : c >= 0.9 ? ['ok', 'Has almost all items'] : c >= 0.7 ? ['mid', 'Missing some items'] : ['low', 'Has few items. Not a fair bid']; }
   function cheapestOf(t) { var w = -1; t.act.forEach(function (i) { if (w < 0 || t.ft[i] < t.ft[w] - 0.5) w = i; }); return w; }
 
   /* dates and the money log */
@@ -1601,7 +1681,7 @@ html,body{margin:0}
       '<label class="f f-u"><span>Unit</span><input data-f="u" value="' + esc(it.u) + '" aria-label="Unit"></label>' +
       '<label class="f f-q"><span>Qty</span><input data-f="q" type="number" min="0" step="any" inputmode="decimal" value="' + esc(it.q) + '" aria-label="Quantity"></label>' +
       '<label class="f f-e"><span>Estimate</span><input data-f="e" type="number" min="0" step="any" inputmode="decimal" value="' + esc(it.e) + '" aria-label="Estimate price"></label>' +
-      pin(0) + pin(1) + pin(2) +
+      SR().map(pin).join('') +
       '<div class="f f-b"><span>Cheapest</span><b class="best"></b></div>' +
       '<div class="f f-a"><span>Amount</span><b class="amt"></b></div>' +
       '<label class="f f-t"><span>Type</span><select data-f="t" aria-label="Type"><option value="M"' + (it.t !== 'F' ? ' selected' : '') + '>Material</option><option value="F"' + (it.t === 'F' ? ' selected' : '') + '>Fee</option></select></label>' +
@@ -1621,7 +1701,7 @@ html,body{margin:0}
     var b = basis(), list = phaseItems(curPh), c = calcPhase(list, b), t = totalsFor(list), mp = matPct(), w = cheapestOf(t);
     var el = $('mbar'); if (!el) return;
     setNum($('mbTotal'), c.T); setNum($('mbMat'), c.M); setNum($('mbLab'), c.L);
-    $('mbWho').innerHTML = t.act.length < 2 ? 'Type prices for two or more suppliers to compare.' : '<b>' + esc(supName(w)) + '</b> is cheapest for this phase, ' + peso(t.ft[w]) + ' for the materials. Best mix: ' + peso(t.mix) + '.';
+    $('mbWho').innerHTML = t.act.length < 2 ? 'Type prices for two or more suppliers to compare.' : '<b>' + esc(supName(w)) + '</b> is cheapest for this phase, ' + peso(t.ft[w]) + ' for the materials. Cheapest of all stores: ' + peso(t.mix) + '.';
     $('mbPct').textContent = 'Using ' + basisName(b) + '. ' + mp + '% materials and ' + (100 - mp) + '% labor.';
   }
   function renderMat() {
@@ -1631,14 +1711,14 @@ html,body{margin:0}
       var st = get('p:' + i) || 'todo';
       return '<button type="button" class="phchip st-' + st + '" data-ph="' + i + '" aria-pressed="' + (i === curPh) + '"><b>Phase ' + (i + 1) + '</b><small>' + esc(TITLES[i]) + '</small></button>';
     }).join('');
-    var sups = [0, 1, 2].map(function (i) { return '<label class="supin s' + (i + 1) + '"><span class="badge">' + (i + 1) + '</span><input data-sup="' + i + '" value="' + esc(supName(i)) + '" aria-label="Name of supplier ' + (i + 1) + '"></label>'; }).join('');
+    var sups = SR().map(function (i) { return '<div class="supin s' + (i + 1) + '"><span class="badge">' + (i + 1) + '</span><input data-sup="' + i + '" value="' + esc(supName(i)) + '" aria-label="Name of supplier ' + (i + 1) + '">' + (NS() > 1 ? '<button type="button" class="supx" data-delsup="' + i + '" aria-label="Remove ' + esc(supName(i)) + '" title="Remove this supplier">×</button>' : '') + '</div>'; }).join('') + (NS() < 8 ? '<button type="button" class="supadd" id="addSup">+ Add supplier</button>' : '');
     $('v-mat').innerHTML =
-      '<div class="pagehead"><h1>Materials</h1><p>Type what each phase needs. Then type the price from Supplier 1, 2 and 3. The cheapest price lights up as you type.</p></div>' +
+      '<div class="pagehead"><h1>Materials</h1><p>Type what each phase needs. Then type the price from each supplier. Add or remove a supplier with the buttons at the top. The cheapest price lights up as you type.</p></div>' +
       '<div class="sups" role="group" aria-label="Supplier names">' + sups + '</div>' +
       '<div class="phchips" id="phchips" role="group" aria-label="Choose a phase">' + chips + '</div>' +
       '<div class="mtools"><input type="search" id="mfilter" placeholder="Find an item" aria-label="Find an item"><span class="spacer"></span><button type="button" id="pasteBtn">Paste a list</button><button type="button" id="prtBtn">Print price sheet</button><button type="button" id="encBtn">Encode prices</button><button type="button" id="addItem" class="solid">Add item</button></div>' +
-      '<div class="mhead" aria-hidden="true"><span class="h-n">Item</span><span class="h-d">Details</span><span class="h-u">Unit</span><span class="h-q">Qty</span><span class="h-e">Estimate</span><span class="h-p s1">' + esc(supName(0)) + '</span><span class="h-p s2">' + esc(supName(1)) + '</span><span class="h-p s3">' + esc(supName(2)) + '</span><span class="h-b">Cheapest</span><span class="h-a">Amount</span><span class="h-t">Type</span><span></span></div>' +
-      '<div id="mlist"></div>' +
+      '<div class="mgrid' + (NS() > 4 ? ' wide' : '') + '" style="--ns:' + NS() + '"><div class="mhead" aria-hidden="true"><span class="h-n">Item</span><span class="h-d">Details</span><span class="h-u">Unit</span><span class="h-q">Qty</span><span class="h-e">Estimate</span>' + SR().map(function (i) { return '<span class="h-p s' + (i + 1) + '">' + esc(supName(i)) + '</span>'; }).join('') + '<span class="h-b">Cheapest</span><span class="h-a">Amount</span><span class="h-t">Type</span><span></span></div>' +
+      '<div id="mlist"></div></div>' +
       '<div class="mbar" id="mbar"><div class="mb1"><span>Phase ' + (curPh + 1) + ' total</span><b id="mbTotal" class="big"></b><small id="mbPct"></small></div><div class="mb2"><div><span>Materials</span><b id="mbMat"></b></div><div><span>Labor</span><b id="mbLab"></b></div></div><p id="mbWho"></p></div>';
     renderMatList(); updMatBar();
   }
@@ -1662,8 +1742,8 @@ html,body{margin:0}
     var tr = t.closest && t.closest('.mrow'); if (!tr || !t.getAttribute('data-f')) return;
     var k = tr.getAttribute('data-k'), cur = get(k); if (!cur) return;
     var v = Object.assign({}, cur), f = t.getAttribute('data-f');
-    if (!v.p) v.p = ['', '', ''];
-    if (f.charAt(0) === 'p') { var i = Number(f.charAt(1)); v.p = v.p.slice(); v.p[i] = parsePrice(t.value); }
+    if (!v.p) v.p = [];
+    if (f.charAt(0) === 'p' && f.length > 1) { var i = Number(f.slice(1)); v.p = v.p.slice(); v.p[i] = parsePrice(t.value); }
     else if (f === 'q' || f === 'e') v[f] = num(t.value);
     else v[f] = t.value;
     put(k, v);
@@ -1677,34 +1757,66 @@ html,body{margin:0}
   });
 
   /* ----- Compare ----- */
-  function plist(t, i) { return t.quoted[i] > 0; }
+  function cmpView() { return LS.get('bk_cmpview', 'sup') === 'mix' ? 'mix' : 'sup'; }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+  function cmpScope() { var sc = cmpPh(), every = allItems(); return { sc: sc, all: sc === 'all' ? every : every.filter(function (it) { return it.ph === sc; }) }; }
+  function mixData(all) {
+    var rows = [], groups = SR().map(function () { return []; }), priced = 0, tot = 0, estOnly = 0, nopr = 0;
+    all.forEach(function (it) {
+      if (it.t === 'F') return;
+      var l = lowest(it), q = num(it.q), e = num(it.e);
+      if (l.price > 0) { var a = q * l.price; priced++; tot += a; rows.push({ it: it, price: l.price, idx: l.idx, amt: a, has: true }); groups[l.idx[0]].push({ it: it, price: l.price }); }
+      else { var a2 = q * e; nopr++; estOnly += a2; rows.push({ it: it, price: e, idx: [], amt: a2, has: false }); }
+    });
+    return { rows: rows, groups: groups, priced: priced, tot: tot, nopr: nopr, estOnly: estOnly };
+  }
   function renderCmp() {
-    var every = allItems(), sc = cmpPh(), all = sc === 'all' ? every : every.filter(function (it) { return it.ph === sc; }), t = totalsFor(all), b = basis(), act = t.act, h = '';
-    var seg = [['e', 'Estimate'], ['1', supName(0)], ['2', supName(1)], ['3', supName(2)], ['best', 'Best mix']].map(function (x) { return '<button type="button" data-basis="' + x[0] + '" aria-pressed="' + (b === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('');
-    h += '<div class="pagehead"><h1>Compare suppliers</h1><p>Totals update the moment you type a price in Materials. Items a supplier did not price are counted at your estimate, so the totals compare the whole list fairly. Choose a phase to compare only what you will buy in that phase.</p></div>';
+    var S0 = cmpScope(), sc = S0.sc, all = S0.all, t = totalsFor(all), b = basis(), act = t.act, view = cmpView(), h = '', N = NS();
+    var seg = [['e', 'Estimate']].concat(SR().map(function (i) { return [String(i + 1), supName(i)]; }), [['best', 'Cheapest of all stores']]).map(function (x) { return '<button type="button" data-basis="' + x[0] + '" aria-pressed="' + (b === x[0]) + '">' + esc(x[1]) + '</button>'; }).join('');
+    h += '<div class="pagehead"><h1>Compare suppliers</h1><p>Totals update the moment you type a price in Materials. Choose a phase to compare only what you will buy in that phase.</p></div>';
     h += '<div class="phchips cmpchips" id="cmpChips" role="group" aria-label="Compare which phase"><button type="button" class="phchip" data-cp="all" aria-pressed="' + (sc === 'all') + '"><b>All phases</b><small>The whole house</small></button>' + TITLES.map(function (x, i) { return '<button type="button" class="phchip" data-cp="' + i + '" aria-pressed="' + (sc === i) + '"><b>Phase ' + (i + 1) + '</b><small>' + esc(x) + '</small></button>'; }).join('') + '</div>';
-    var w = cheapestOf(t), order = act.slice().sort(function (a, c) { return t.ft[a] - t.ft[c]; }), msg;
-    if (!act.length) msg = 'No supplier prices yet. Open Materials and type prices under Supplier 1, 2 and 3.';
+    h += '<div class="seg cmpview" id="cmpView" role="group" aria-label="Choose how to compare"><button type="button" data-cv="sup" aria-pressed="' + (view === 'sup') + '">Compare by supplier</button><button type="button" data-cv="mix" aria-pressed="' + (view === 'mix') + '">Cheapest of all stores</button></div>';
+    if (view === 'mix') h += cmpMixHtml(all, sc, t); else h += cmpSupHtml(all, sc, t, seg);
+    $('v-cmp').innerHTML = h;
+    $('v-cmp')._groups = view === 'mix' ? mixData(all).groups : [];
+  }
+  function cmpSupHtml(all, sc, t, seg) {
+    var act = t.act, h = '', N = NS(), bw = bidWinner(t), w = bw.w, where = sc === 'all' ? '' : ' for Phase ' + (sc + 1), msg;
+    var rawLow = -1; act.forEach(function (i) { if (rawLow < 0 || t.qt[i] < t.qt[rawLow] - 0.5) rawLow = i; });
+    if (!act.length) msg = 'No supplier prices yet. Open Materials and type prices for each supplier.';
     else if (act.length === 1) msg = esc(supName(act[0])) + ' is the only supplier with prices. Type prices for another supplier to compare.';
+    else if (w < 0) msg = 'Type more prices to compare.';
+    else if (bw.th < 0.5) msg = '<b>' + esc(supName(w)) + '</b> has the smallest total so far' + where + ' (' + peso(t.ft[w]) + '), but no supplier has prices for most of the items yet. Type more prices for a fair comparison.';
     else {
-      msg = '<b>' + esc(supName(w)) + '</b> is cheapest overall' + (sc === 'all' ? '' : ' for Phase ' + (sc + 1)) + ' at <b>' + peso(t.ft[w]) + '</b>. That is ' + peso(t.ft[order[1]] - t.ft[w]) + ' less than ' + esc(supName(order[1])) + (order[2] !== undefined ? ' and ' + peso(t.ft[order[2]] - t.ft[w]) + ' less than ' + esc(supName(order[2])) : '') + '.';
-      if (t.ft[w] - t.mix > 0.5) msg += ' Buying each item from its cheapest supplier saves a further <b>' + peso(t.ft[w] - t.mix) + '</b>.';
+      var others = bw.pool.filter(function (i) { return i !== w; }).sort(function (a, c) { return t.ft[a] - t.ft[c]; });
+      msg = '<b>' + esc(supName(w)) + '</b> has the smallest bid' + where + ' among suppliers with ' + (bw.th >= 0.9 ? 'almost all' : 'most of') + ' the items: <b>' + peso(t.ft[w]) + '</b>' + (others.length ? ', ' + peso(t.ft[others[0]] - t.ft[w]) + ' less than ' + esc(supName(others[0])) : '') + '.';
+      if (rawLow >= 0 && bw.pool.indexOf(rawLow) < 0) msg += ' <span class="warnt">' + esc(supName(rawLow)) + ' shows the smallest quoted total (' + peso(t.qt[rawLow]) + ') but only has ' + t.quoted[rawLow] + ' of ' + t.n + ' items, so it is not counted as the winner.</span>';
     }
     h += '<section class="winner" aria-live="polite"><p>' + msg + '</p></section>';
+    /* bid ranking */
+    var order = act.slice().sort(function (a, c) { var ea = bw.pool.indexOf(a) >= 0 ? 0 : 1, ec = bw.pool.indexOf(c) >= 0 ? 0 : 1; return (ea - ec) || (t.ft[a] - t.ft[c]); });
+    SR().forEach(function (i) { if (act.indexOf(i) < 0) order.push(i); });
+    h += '<section class="card"><h3>Bid ranking</h3><p class="meta">Suppliers with almost all items come first, cheapest at the top. A supplier that does not have many items can look cheap only because items are missing, so it is flagged and ranked after the others. Items a supplier did not price are counted at your estimate in the fair total.</p><div class="scroll"><table class="tbl bidtbl"><thead><tr><th>Supplier</th><th class="r">Items priced</th><th class="r">Fair total</th><th class="r">Quoted items only</th><th>Note</th></tr></thead><tbody>' + order.map(function (i, r) {
+      var on = act.indexOf(i) >= 0, f = covFlag(t.cov[i]), nopr = t.missing[i] - t.na[i];
+      return '<tr class="' + (i === w && act.length > 1 ? 'win' : '') + '"><td><i class="badge s' + (i + 1) + '">' + (i + 1) + '</i> <b>' + esc(supName(i)) + '</b>' + (i === w && act.length > 1 ? ' <span class="crown">Smallest bid</span>' : '') + '</td>' +
+        (on ? '<td class="r">' + t.quoted[i] + ' of ' + t.n + '<br><small>' + pct(t.cov[i]) + '</small></td><td class="r"><b>' + peso(t.ft[i]) + '</b></td><td class="r">' + peso(t.qt[i]) + '</td><td><span class="cov ' + f[0] + '">' + f[1] + '</span>' + (t.missing[i] ? '<br><small>' + (t.na[i] ? t.na[i] + ' marked NA' : '') + (t.na[i] && nopr ? ', ' : '') + (nopr ? nopr + ' not priced yet' : '') + '</small>' : '') + '</td>'
+          : '<td class="r" colspan="3"><small>No prices typed yet</small></td><td><span class="cov low">No prices</span></td>') + '</tr>';
+    }).join('') + '</tbody></table></div></section>';
+    /* cards */
     var maxFt = Math.max.apply(null, act.length ? act.map(function (i) { return t.ft[i]; }) : [1]);
-    h += '<section class="supcards">' + [0, 1, 2].map(function (i) {
-      var on = act.indexOf(i) >= 0, pct = on ? Math.max(8, Math.round(t.ft[i] / maxFt * 100)) : 0;
-      var diff = on && w >= 0 && i !== w && act.length > 1 ? peso(t.ft[i] - t.ft[w]) + ' more than ' + esc(supName(w)) : (on && i === w && act.length > 1 ? 'Cheapest overall' : '');
-      return '<article class="supcard s' + (i + 1) + (on ? '' : ' off') + (i === w && act.length > 1 ? ' win' : '') + '"><header><i class="badge">' + (i + 1) + '</i><h3>' + esc(supName(i)) + '</h3>' + (i === w && act.length > 1 ? '<span class="crown">Cheapest</span>' : '') + '</header>' +
-        (on ? '<b class="big" data-cnt="' + t.ft[i] + '">' + peso(t.ft[i]) + '</b><div class="meter"><i style="width:' + pct + '%"></i></div><p class="meta">Priced ' + t.quoted[i] + ' of ' + t.n + ' items. ' + (t.missing[i] ? t.missing[i] + ' counted at your estimate. ' : '') + 'Cheapest on ' + t.wins[i] + ' of ' + t.compared + ' compared items.</p><p class="diff">' + diff + '</p>' : '<p class="meta">No prices typed yet.</p>') + '</article>';
+    h += '<section class="supcards">' + SR().map(function (i) {
+      var on = act.indexOf(i) >= 0, pc = on ? Math.max(8, Math.round(t.ft[i] / maxFt * 100)) : 0, f = covFlag(t.cov[i]);
+      var diff = on && w >= 0 && i !== w && act.length > 1 ? peso(t.ft[i] - t.ft[w]) + ' more than ' + esc(supName(w)) : (on && i === w && act.length > 1 ? 'Smallest bid' : '');
+      return '<article class="supcard s' + (i + 1) + (on ? '' : ' off') + (i === w && act.length > 1 ? ' win' : '') + '"><header><i class="badge">' + (i + 1) + '</i><h3>' + esc(supName(i)) + '</h3>' + (i === w && act.length > 1 ? '<span class="crown">Smallest bid</span>' : '') + '</header>' +
+        (on ? '<b class="big" data-cnt="' + t.ft[i] + '">' + peso(t.ft[i]) + '</b><div class="meter"><i style="width:' + pc + '%"></i></div><p class="meta"><span class="cov ' + f[0] + '">' + f[1] + '</span> Priced ' + t.quoted[i] + ' of ' + t.n + ' items. ' + (t.missing[i] ? t.missing[i] + ' counted at your estimate. ' : '') + 'Cheapest on ' + t.wins[i] + ' of ' + t.compared + ' compared items.</p><p class="diff">' + diff + '</p>' : '<p class="meta">No prices typed yet.</p>') + '</article>';
     }).join('') + '</section>';
-    h += '<section class="card mixcard"><div><h3>Best mix</h3><p class="meta">Each item bought from its cheapest supplier.</p></div><b class="big" data-cnt="' + t.mix + '">' + peso(t.mix) + '</b><div class="mixmeta"><span>Estimate ' + peso(t.est) + '</span><span>' + (t.est - t.mix > 0.5 ? 'Saves ' + peso(t.est - t.mix) + ' against the estimate' : 'Same as the estimate') + '</span></div></section>';
+    h += '<section class="card mixcard"><div><h3>Cheapest of all stores</h3><p class="meta">Each item bought from its cheapest supplier. <a href="#" data-cvgo="mix">See the full list</a></p></div><b class="big" data-cnt="' + t.mix + '">' + peso(t.mix) + '</b><div class="mixmeta"><span>Estimate ' + peso(t.est) + '</span><span>' + (t.est - t.mix > 0.5 ? 'Saves ' + peso(t.est - t.mix) + ' against the estimate' : 'Same as the estimate') + '</span></div></section>';
     h += '<section class="card"><h3>Which price list do we use?</h3><p class="meta">Budget and Money use this list. You can change it any time.</p><div class="seg" id="basisSeg" role="group" aria-label="Price list">' + seg + '</div></section>';
     /* per phase */
-    h += '<section class="card"><h3>Cheapest supplier in each phase</h3><div class="scroll"><table class="tbl"><thead><tr><th>Phase</th><th class="r">Estimate</th>' + [0, 1, 2].map(function (i) { return '<th class="r s' + (i + 1) + '">' + esc(supName(i)) + '</th>'; }).join('') + '<th class="r">Best mix</th><th>Cheapest</th></tr></thead><tbody>';
+    h += '<section class="card"><h3>Smallest bid in each phase</h3><div class="scroll"><table class="tbl"><thead><tr><th>Phase</th><th class="r">Estimate</th>' + SR().map(function (i) { return '<th class="r s' + (i + 1) + '">' + esc(supName(i)) + '</th>'; }).join('') + '<th class="r">Cheapest of all</th><th>Smallest bid</th></tr></thead><tbody>';
     TITLES.forEach(function (title, ph) {
-      var pt = totalsFor(phaseItems(ph)), pw = cheapestOf(pt);
-      h += '<tr><td><b>Phase ' + (ph + 1) + '</b><br><small>' + esc(title) + '</small></td><td class="r">' + peso(pt.est) + '</td>' + [0, 1, 2].map(function (i) { return '<td class="r' + (i === pw && pt.act.length > 1 ? ' lo' : '') + '">' + (pt.act.indexOf(i) >= 0 ? peso(pt.ft[i]) : '<small>none</small>') + '</td>'; }).join('') + '<td class="r">' + peso(pt.mix) + '</td><td>' + (pt.act.length > 1 ? '<i class="badge s' + (pw + 1) + '">' + (pw + 1) + '</i> ' + esc(supName(pw)) : '<small>Not enough prices</small>') + '</td></tr>';
+      var pt = totalsFor(phaseItems(ph)), pb = bidWinner(pt), pw = pb.w;
+      h += '<tr><td><b>Phase ' + (ph + 1) + '</b><br><small>' + esc(title) + '</small></td><td class="r">' + peso(pt.est) + '</td>' + SR().map(function (i) { return '<td class="r' + (i === pw && pt.act.length > 1 ? ' lo' : '') + '">' + (pt.act.indexOf(i) >= 0 ? peso(pt.ft[i]) + (pt.cov[i] < 0.9 ? '<br><small class="warnt">' + pct(pt.cov[i]) + ' of items</small>' : '') : '<small>none</small>') + '</td>'; }).join('') + '<td class="r">' + peso(pt.mix) + '</td><td>' + (pt.act.length > 1 && pw >= 0 ? '<i class="badge s' + (pw + 1) + '">' + (pw + 1) + '</i> ' + esc(supName(pw)) : '<small>Not enough prices</small>') + '</td></tr>';
     });
     h += '</tbody></table></div></section>';
     /* per item */
@@ -1712,22 +1824,34 @@ html,body{margin:0}
     var rows = all.filter(function (it) { return it.t !== 'F' && (!onlyQ || it.p.some(function (x) { return num(x) > 0; })); });
     rows.forEach(function (it) { var l = lowest(it), mx = Math.max.apply(null, it.p.map(num)), nq = it.p.filter(function (x) { return num(x) > 0; }).length; it._save = nq > 1 ? (mx - l.price) * num(it.q) : 0; });
     rows.sort(function (a, c) { return c._save - a._save || a.ph - c.ph || a.o - c.o; });
-    h += '<section class="card"><div class="row"><h3>Cheapest supplier for each item' + (sc === 'all' ? '' : ', Phase ' + (sc + 1)) + '</h3><span class="spacer"></span><label class="chk"><input type="checkbox" id="onlyq"' + (onlyQ ? ' checked' : '') + '> Only items with a price</label></div>';
-    h += rows.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Item</th>' + [0, 1, 2].map(function (i) { return '<th class="r s' + (i + 1) + '">' + esc(supName(i)) + '</th>'; }).join('') + '<th>Cheapest</th><th class="r">You save</th></tr></thead><tbody>' + rows.map(function (it) {
+    h += '<section class="card"><div class="row"><h3>Price of each item' + (sc === 'all' ? '' : ', Phase ' + (sc + 1)) + '</h3><span class="spacer"></span><label class="chk"><input type="checkbox" id="onlyq"' + (onlyQ ? ' checked' : '') + '> Only items with a price</label></div>';
+    h += rows.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Item</th>' + SR().map(function (i) { return '<th class="r s' + (i + 1) + '">' + esc(supName(i)) + '</th>'; }).join('') + '<th>Cheapest</th><th class="r">You save</th></tr></thead><tbody>' + rows.map(function (it) {
       var l = lowest(it);
-      return '<tr><td>' + esc(it.n) + '<br><small>' + esc(it.q) + ' ' + esc(it.u) + ', Phase ' + (it.ph + 1) + '</small></td>' + [0, 1, 2].map(function (i) { var x = num(it.p[i]); return '<td class="r' + (l.idx.indexOf(i) >= 0 ? ' lo' : '') + '">' + (x > 0 ? peso(x) : '<small>' + (isNA(it.p[i]) ? 'NA' : 'none') + '</small>') + '</td>'; }).join('') + '<td>' + (l.price > 0 ? l.idx.map(function (i) { return '<i class="badge s' + (i + 1) + '">' + (i + 1) + '</i>'; }).join('') + ' ' + l.idx.map(function (i) { return esc(supName(i)); }).join(' or ') : '<small>No price</small>') + '</td><td class="r">' + (it._save > 0.5 ? peso(it._save) : '') + '</td></tr>';
+      return '<tr><td>' + esc(it.n) + '<br><small>' + esc(it.q) + ' ' + esc(it.u) + ', Phase ' + (it.ph + 1) + '</small></td>' + SR().map(function (i) { var x = num(it.p[i]); return '<td class="r' + (l.idx.indexOf(i) >= 0 ? ' lo' : '') + '">' + (x > 0 ? peso(x) : '<small>' + (isNA(it.p[i]) ? 'NA' : 'none') + '</small>') + '</td>'; }).join('') + '<td>' + (l.price > 0 ? l.idx.map(function (i) { return '<i class="badge s' + (i + 1) + '">' + (i + 1) + '</i>'; }).join('') + ' ' + l.idx.map(function (i) { return esc(supName(i)); }).join(' or ') : '<small>No price</small>') + '</td><td class="r">' + (it._save > 0.5 ? peso(it._save) : '') + '</td></tr>';
     }).join('') + '</tbody></table></div>' : '<p class="meta">No items to show. Type supplier prices in Materials first.</p>';
-    h += '</section>';
-    /* shopping lists */
-    var groups = [[], [], []];
-    all.forEach(function (it) { if (it.t === 'F') return; var l = lowest(it); if (l.price > 0) groups[l.idx[0]].push({ it: it, price: l.price }); });
-    h += '<section class="card"><div class="row"><h3>Which store to buy from' + (sc === 'all' ? '' : ', Phase ' + (sc + 1)) + '</h3><span class="spacer"></span><button type="button" id="printLists" class="small solid">Print buying guide</button></div><p class="meta">Each item goes to the store with the lowest price. Print the buying guide for whoever will do the shopping. Tip: type the real store names at the top of Materials.</p><div class="lists">' + [0, 1, 2].map(function (i) {
-      var g = groups[i], tot = g.reduce(function (a, x) { return a + num(x.it.q) * x.price; }, 0);
-      return '<div class="listcard s' + (i + 1) + '"><header><i class="badge">' + (i + 1) + '</i><h4>' + esc(supName(i)) + '</h4><span class="spacer"></span><b>' + peso(tot) + '</b></header>' +
+    return h + '</section>';
+  }
+  function cmpMixHtml(all, sc, t) {
+    var m = mixData(all), h = '', where = sc === 'all' ? 'the whole house' : 'Phase ' + (sc + 1), bw = bidWinner(t), N = NS();
+    var total = m.tot + m.estOnly;
+    h += '<section class="card mixhero"><div><h3>Cheapest list for ' + where + '</h3><p class="meta">Every item at the lowest price found in any supplier, all put together as one list.</p></div><b class="big" data-cnt="' + m.tot + '">' + peso(m.tot) + '</b><div class="mixmeta"><span>' + m.priced + ' of ' + t.n + ' items have a price</span>' +
+      (m.nopr ? '<span class="warnt">' + m.nopr + ' item' + (m.nopr > 1 ? 's' : '') + ' with no price yet, about ' + peso(m.estOnly) + ' at your estimate. Whole list: ' + peso(total) + '</span>' : '<span>Every item is priced</span>') +
+      (bw.w >= 0 && t.act.length > 1 ? '<span>' + (t.ft[bw.w] - total > 0.5 ? 'Saves ' + peso(t.ft[bw.w] - total) + ' compared with buying everything from ' + esc(supName(bw.w)) + ', the smallest bid' : 'Same as buying everything from ' + esc(supName(bw.w))) + '</span>' : '') + '</div></section>';
+    h += '<section class="card"><div class="row"><h3>How much goes to each store</h3><span class="spacer"></span><button type="button" id="printLists" class="small solid">Print buying guide</button><button type="button" id="mixCsv" class="small">Download CSV</button></div><p class="meta">Each item is bought from the store with the lowest price. Tip: type the real store names at the top of Materials.</p><div class="lists">' + SR().map(function (i) {
+      var g = m.groups[i], tot = g.reduce(function (a, x) { return a + num(x.it.q) * x.price; }, 0);
+      return '<div class="listcard s' + (i + 1) + '"><header><i class="badge">' + (i + 1) + '</i><h4>' + esc(supName(i)) + '</h4><span class="spacer"></span><b>' + peso(tot) + '</b></header><small class="meta">' + g.length + ' item' + (g.length === 1 ? '' : 's') + '</small>' +
         (g.length ? '<ul>' + g.map(function (x) { return '<li><span>' + esc(x.it.n) + '</span><small>' + esc(x.it.q) + ' ' + esc(x.it.u) + ' at ' + peso(x.price) + '</small></li>'; }).join('') + '</ul><button type="button" class="small" data-copy="' + i + '">Copy this list</button>' : '<p class="meta">Nothing yet.</p>') + '</div>';
     }).join('') + '</div></section>';
-    $('v-cmp').innerHTML = h;
-    $('v-cmp')._groups = groups;
+    h += '<section class="card"><h3>The whole cheapest list</h3>' + (m.rows.length ? '<div class="scroll"><table class="tbl"><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Lowest price</th><th>Buy from</th><th class="r">Amount</th></tr></thead><tbody>' + m.rows.map(function (r) {
+      return '<tr' + (r.has ? '' : ' class="nop"') + '><td>' + esc(r.it.n) + '<br><small>' + (r.it.d ? esc(r.it.d) + ', ' : '') + 'Phase ' + (r.it.ph + 1) + '</small></td><td class="r">' + esc(r.it.q) + ' ' + esc(r.it.u) + '</td><td class="r">' + (r.has ? peso(r.price) : '<small>none</small>') + '</td><td>' + (r.has ? r.idx.map(function (i) { return '<i class="badge s' + (i + 1) + '">' + (i + 1) + '</i>'; }).join('') + ' ' + r.idx.map(function (i) { return esc(supName(i)); }).join(' or ') : '<small class="warnt">No price yet, counted at estimate</small>') + '</td><td class="r">' + peso(r.amt) + '</td></tr>';
+    }).join('') + '<tr class="tot"><td colspan="4"><b>Total of the cheapest list</b></td><td class="r"><b>' + peso(total) + '</b></td></tr></tbody></table></div>' : '<p class="meta">No items yet. Type supplier prices in Materials first.</p>') + '</section>';
+    return h;
+  }
+  function mixCsv() {
+    var S0 = cmpScope(), m = mixData(S0.all), lines = [['Phase', 'Item', 'Details', 'Qty', 'Unit', 'Lowest price', 'Buy from', 'Amount', 'Note'].map(csvCell).join(',')];
+    m.rows.forEach(function (r) { lines.push([r.it.ph + 1, r.it.n, r.it.d, r.it.q, r.it.u, r.has ? r.price : '', r.has ? r.idx.map(supName).join(' or ') : '', r.amt, r.has ? '' : 'No price yet, estimate used'].map(csvCell).join(',')); });
+    lines.push(['', 'Total', '', '', '', '', '', m.tot + m.estOnly, ''].map(csvCell).join(','));
+    download('ProjectBalay_cheapest_list.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
   }
 
   /* ----- Budget ----- */
@@ -1759,9 +1883,9 @@ html,body{margin:0}
   }
   bindBud('sMoney', 'money'); bindBud('sSave', 'save'); bindBud('sMonths', 'months'); bindBud('sMat', 'mat');
   function budCsv() {
-    var b = basis(), lines = [['Phase', 'Item', 'Details', 'Unit', 'Qty', 'Estimate', supName(0), supName(1), supName(2), 'Price used (' + basisName(b) + ')', 'Amount', 'Type'].map(csvCell).join(',')];
-    allItems().forEach(function (it) { lines.push([it.ph + 1, it.n, it.d, it.u, it.q, it.e, it.p[0], it.p[1], it.p[2], priceFor(it, b), num(it.q) * priceFor(it, b), it.t === 'F' ? 'Fee' : 'Material'].map(csvCell).join(',')); });
-    forecast().forEach(function (f) { lines.push([f.i + 1, 'Phase total with labor', '', '', '', '', '', '', '', '', Math.round(f.planned), ''].map(csvCell).join(',')); });
+    var b = basis(), lines = [['Phase', 'Item', 'Details', 'Unit', 'Qty', 'Estimate'].concat(SR().map(supName), ['Price used (' + basisName(b) + ')', 'Amount', 'Type']).map(csvCell).join(',')];
+    allItems().forEach(function (it) { lines.push([it.ph + 1, it.n, it.d, it.u, it.q, it.e].concat(it.p, [priceFor(it, b), num(it.q) * priceFor(it, b), it.t === 'F' ? 'Fee' : 'Material']).map(csvCell).join(',')); });
+    forecast().forEach(function (f) { lines.push([f.i + 1, 'Phase total with labor', '', '', '', ''].concat(SR().map(function () { return ''; }), ['', Math.round(f.planned), '']).map(csvCell).join(',')); });
     download('ProjectBalay_materials.csv', '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
   }
   function printHtml(inner) { $('printArea').innerHTML = inner; document.body.classList.add('pb'); setTimeout(function () { window.print(); }, 50); }
@@ -1850,7 +1974,31 @@ html,body{margin:0}
     else if (t.closest('#prevClose')) closeOv('prevOv');
     else if (t.closest('#guidePrint')) { setPageSize(); document.body.classList.add('ps'); setTimeout(function () { window.print(); }, 50); }
     else if (t.closest('#guideClose')) closeOv('guideOv');
+    else if (t.closest('#addSup')) addSupplier();
+    else if ((b = t.closest('[data-delsup]'))) removeSupplier(Number(b.getAttribute('data-delsup')), b);
   });
+  function addSupplier() {
+    var n = NS(); if (n >= 8) return;
+    put('c:s' + (n + 1), 'Supplier ' + (n + 1)); put('c:ns', n + 1); renderMat();
+    var inp = document.querySelector('[data-sup="' + n + '"]'); if (inp) { inp.focus(); inp.select(); }
+    toast('Supplier added. Type its name and prices.');
+  }
+  function removeSupplier(i, btn) {
+    var n = NS(); if (n <= 1) return;
+    if (btn.getAttribute('data-arm') !== '1') { btn.setAttribute('data-arm', '1'); btn.textContent = 'Remove?'; btn.classList.add('arm'); setTimeout(function () { btn.removeAttribute('data-arm'); btn.textContent = '×'; btn.classList.remove('arm'); }, 3500); return; }
+    var name = supName(i), backup = { names: SR().map(supName), ns: n, items: {}, led: {} };
+    allItems().forEach(function (it) { var cur = get(it.k); backup.items[it.k] = cur; var v = Object.assign({}, cur); v.p = (it.p || []).slice(); v.p.splice(i, 1); put(it.k, v); });
+    keys('l:').forEach(function (k) { var e = get(k); if (!e || !e.s || e.s === 'x') return; var s = Number(e.s); if (!s) return; backup.led[k] = e; var v = Object.assign({}, e); if (s === i + 1) v.s = 'x'; else if (s > i + 1) v.s = String(s - 1); else return; put(k, v); });
+    for (var j = i; j < n - 1; j++) put('c:s' + (j + 1), backup.names[j + 1]);
+    del('c:s' + n); put('c:ns', n - 1);
+    var b0 = basis(); if (/^\d+$/.test(b0)) { var bn = Number(b0); if (bn === i + 1) put('c:basis', 'e'); else if (bn > i + 1) put('c:basis', String(bn - 1)); }
+    cache = null; renderMat(); updMatBar();
+    toast(name + ' removed with its prices.', 'Undo', function () {
+      put('c:ns', backup.ns); backup.names.forEach(function (nm, j) { put('c:s' + (j + 1), nm); });
+      Object.keys(backup.items).forEach(function (k) { put(k, backup.items[k]); }); Object.keys(backup.led).forEach(function (k) { put(k, backup.led[k]); });
+      cache = null; renderMat(); updMatBar();
+    });
+  }
   document.addEventListener('change', function (e) {
     if (e.target.id !== 'paperSel') return; LS.set('bk_paper', e.target.value); setPageSize();
     if ($('prevOv') && !$('prevOv').hidden) openPreview(prevMode); else if ($('guideOv') && !$('guideOv').hidden) openGuide();
@@ -1859,10 +2007,10 @@ html,body{margin:0}
   /* ===== buying guide: which store to buy each item from. One page if it fits, else the cut falls between stores. 1 inch margins ===== */
   function guideData() {
     var sc = cmpPh(), list = (sc === 'all' ? allItems() : allItems().filter(function (it) { return it.ph === sc; })).filter(function (it) { return it.t !== 'F'; });
-    var groups = [[], [], []], none = [], showPh = sc === 'all', grand = 0, blocks = [];
+    var groups = SR().map(function () { return []; }), none = [], showPh = sc === 'all', grand = 0, blocks = [];
     list.forEach(function (it) { var l = lowest(it); if (l.price > 0) groups[l.idx[0]].push({ it: it, price: l.price }); else none.push(it); });
     function nm(it) { return '<td><b>' + esc(it.n) + '</b>' + (it.d ? '<small>' + esc(it.d) + '</small>' : '') + '</td>'; }
-    [0, 1, 2].forEach(function (i) {
+    SR().forEach(function (i) {
       var g = groups[i]; if (!g.length) return; var tot = 0;
       var rows = g.map(function (x) { var a = num(x.it.q) * x.price; tot += a; return '<tr><td class="bx"><i></i></td>' + (showPh ? '<td>' + (x.it.ph + 1) + '</td>' : '') + nm(x.it) + '<td class="r">' + esc(x.it.q) + '</td><td>' + esc(x.it.u) + '</td><td class="r">' + peso(x.price) + '</td><td class="r">' + peso(a) + '</td></tr>'; });
       grand += tot;
@@ -1931,7 +2079,7 @@ html,body{margin:0}
   }
   function drawEnc() {
     var ov = $('encOv'), list = sheetItems(enc.ph), filled = 0;
-    var chips = [0, 1, 2].map(function (i) { return '<button type="button" data-es="' + i + '" class="s' + (i + 1) + '" aria-pressed="' + (enc.slot === i) + '"><i class="badge">' + (i + 1) + '</i>' + esc(supName(i)) + '</button>'; }).join('');
+    var chips = SR().map(function (i) { return '<button type="button" data-es="' + i + '" class="s' + (i + 1) + '" aria-pressed="' + (enc.slot === i) + '"><i class="badge">' + (i + 1) + '</i>' + esc(supName(i)) + '</button>'; }).join('');
     var phs = TITLES.map(function (x, i) { return '<option value="' + i + '"' + (enc.ph === i ? ' selected' : '') + '>List no. ' + (i + 1) + ': ' + esc(x) + '</option>'; }).join('');
     var rows = list.map(function (it, i) {
       var x = it.p[enc.slot], na = isNA(x); if (x !== '' && x != null) filled++;
@@ -1959,7 +2107,7 @@ html,body{margin:0}
   }
   function encCount() { var list = sheetItems(enc.ph), n = list.filter(function (it) { var x = it.p[enc.slot]; return x !== '' && x != null; }).length; $('encCount').textContent = n + ' of ' + list.length + ' typed. Type the price, or tap NA if the store wrote NA.'; }
   function encSet(row, val) {
-    var k = row.getAttribute('data-k'), cur = get(k); if (!cur) return; var v = Object.assign({}, cur); v.p = (v.p || ['', '', '']).slice(); v.p[enc.slot] = val; put(k, v);
+    var k = row.getAttribute('data-k'), cur = get(k); if (!cur) return; var v = Object.assign({}, cur); v.p = (v.p || []).slice(); v.p[enc.slot] = val; put(k, v);
     row.classList.toggle('na', isNA(val)); row.querySelector('[data-na]').setAttribute('aria-pressed', String(isNA(val))); encCount();
   }
   document.addEventListener('click', function (e) {
@@ -1992,7 +2140,7 @@ html,body{margin:0}
     else if (t.closest('#pasteAdd')) {
       var rows = parseList($('pasteTa').value); if (!rows.length) { toast('Type or paste at least one item.'); return; }
       var list = phaseItems(curPh), o = list.length ? Math.max.apply(null, list.map(function (x) { return x.o; })) + 1 : 0;
-      rows.forEach(function (r, i) { put('i:' + curPh + ':' + Date.now().toString(36) + rnd().slice(0, 2) + i, { ph: curPh, o: o + i, n: r.n, d: r.d, u: r.u, q: r.q, e: 0, p: ['', '', ''], t: 'M' }); });
+      rows.forEach(function (r, i) { put('i:' + curPh + ':' + Date.now().toString(36) + rnd().slice(0, 2) + i, { ph: curPh, o: o + i, n: r.n, d: r.d, u: r.u, q: r.q, e: 0, p: [], t: 'M' }); });
       closeOv('pasteOv'); renderMat(); toast(rows.length + ' items added. Add your estimate price for each one.');
     }
   });
@@ -2018,7 +2166,7 @@ html,body{margin:0}
       '<label>Amount (₱)<input id="lgA" type="number" min="0" step="any" inputmode="decimal" required placeholder="0"></label>' +
       '<label>Date<input id="lgD" type="date" value="' + today() + '" required></label>' +
       '<label id="lgPhW" hidden>Phase<select id="lgPh">' + TITLES.map(function (x, i) { return '<option value="' + i + '"' + (i === curPh ? ' selected' : '') + '>Phase ' + (i + 1) + ': ' + esc(x) + '</option>'; }).join('') + '</select></label>' +
-      '<label id="lgSW" hidden>Bought from<select id="lgS"><option value="">Not stated</option>' + [0, 1, 2].map(function (i) { return '<option value="' + (i + 1) + '">' + esc(supName(i)) + '</option>'; }).join('') + '<option value="x">Another place</option></select></label>' +
+      '<label id="lgSW" hidden>Bought from<select id="lgS"><option value="">Not stated</option>' + SR().map(function (i) { return '<option value="' + (i + 1) + '">' + esc(supName(i)) + '</option>'; }).join('') + '<option value="x">Another place</option></select></label>' +
       '<label class="wide">Note<input id="lgN" placeholder="Example: 10 bags cement" maxlength="80"></label>' +
       '<button type="submit" class="solid">Save entry</button></form></section>';
     h += '<section class="card"><h3>Phase progress</h3><div class="phprog">' + fc.map(function (f) {
@@ -2162,15 +2310,18 @@ html,body{margin:0}
     if (t.closest('[data-signin]')) openSignin();
     else if ((b = t.closest('[data-go]'))) { e.preventDefault(); showView(b.getAttribute('data-go'), 'nav'); window.scrollTo(0, 0); }
     else if ((b = t.closest('#phchips [data-ph]'))) { curPh = Number(b.getAttribute('data-ph')); LS.set('bk_ph', curPh); dirty.mat = true; renderMat(); }
+    else if ((b = t.closest('#cmpView [data-cv]'))) { LS.set('bk_cmpview', b.getAttribute('data-cv')); renderCmp(); animateCounts(); }
+    else if ((b = t.closest('[data-cvgo]'))) { e.preventDefault(); LS.set('bk_cmpview', b.getAttribute('data-cvgo')); renderCmp(); animateCounts(); window.scrollTo(0, 0); }
+    else if (t.closest('#mixCsv')) mixCsv();
     else if ((b = t.closest('#cmpChips [data-cp]'))) { LS.set('bk_cmpph', b.getAttribute('data-cp')); renderCmp(); animateCounts(); }
     else if ((b = t.closest('#basisSeg [data-basis]'))) { put('c:basis', b.getAttribute('data-basis')); renderCmp(); animateCounts(); }
-    else if ((b = t.closest('[data-copy]'))) { var g = $('v-cmp')._groups[Number(b.getAttribute('data-copy'))], i = Number(b.getAttribute('data-copy')); copyText(supName(i) + '\n' + g.map(function (x) { return '- ' + x.it.n + ': ' + x.it.q + ' ' + x.it.u + ' at ' + peso(x.price); }).join('\n')); }
+    else if ((b = t.closest('[data-copy]'))) { var g = $('v-cmp')._groups[Number(b.getAttribute('data-copy'))], i = Number(b.getAttribute('data-copy')); copyText(supName(i) + '\n' + g.map(function (x) { return '• ' + x.it.n + ': ' + x.it.q + ' ' + x.it.u + ' at ' + peso(x.price); }).join('\n')); }
     else if (t.closest('#printLists')) printLists();
     else if (t.closest('#csv')) budCsv();
     else if (t.closest('#printBud')) printBud();
     else if (t.closest('#addItem')) {
       var list = phaseItems(curPh), o = list.length ? Math.max.apply(null, list.map(function (x) { return x.o; })) + 1 : 0, k = 'i:' + curPh + ':' + Date.now().toString(36);
-      put(k, { ph: curPh, o: o, n: 'New item', d: '', u: 'pc', q: 1, e: 0, p: ['', '', ''], t: 'M' }); renderMatList(); updMatBar();
+      put(k, { ph: curPh, o: o, n: 'New item', d: '', u: 'pc', q: 1, e: 0, p: [], t: 'M' }); renderMatList(); updMatBar();
       var row = document.querySelector('.mrow[data-k="' + k + '"] [data-f="n"]'); if (row) { row.focus(); row.select(); row.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }); }
     }
     else if ((b = t.closest('[data-del]'))) {
