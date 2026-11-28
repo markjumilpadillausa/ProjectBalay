@@ -285,6 +285,20 @@ html,body{margin:0}
 .roofcard h3{margin-top:0}.rlist{margin:6px 0 0;padding-left:20px}.rlist li{margin:6px 0}
 .posttbl{width:100%;border-collapse:collapse;margin:8px 0}.posttbl th,.posttbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .posttbl td.tl{font-weight:800}.posttbl .hi{color:var(--pine)}.posttbl .lo{color:var(--s2)}
+.septic{fill:#d9d3c1;stroke:var(--fg);stroke-width:.8;pointer-events:none}.sepipe{fill:none;stroke:var(--muted);stroke-width:.9;stroke-dasharray:2 1.5;pointer-events:none}
+.sepl{font-size:4.6px}
+.rvbar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px}
+.rvbar button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;min-height:58px;text-align:left;line-height:1.25}
+.rvbar button small{font-weight:500;font-size:12px;opacity:.9;color:var(--muted)}.rvbar button[aria-pressed="true"] small{color:var(--onpine);opacity:.95}
+@media (max-width:640px){.rvbar{grid-template-columns:1fr 1fr}}
+.rcrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.rclab{font-weight:700;font-size:14px}
+#roofc{display:flex;gap:6px;flex-wrap:wrap}#roofc button{min-height:36px;padding:0 12px;font-size:14px}
+#roofc button i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35);margin-right:6px;vertical-align:-2px}
+#rvnote{margin:0 0 10px}
+.post.mid circle{fill:#6f7c4a}.post.mid text{fill:#fff}
+.porchr{fill:rgba(233,167,18,.12);stroke:var(--gold);stroke-width:.7;stroke-dasharray:2 1.5;pointer-events:none}
+.vtblwrap{overflow-x:auto}.vtbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;min-width:560px}.vtbl th,.vtbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.vtbl td:first-child{font-weight:800;white-space:nowrap}
+.vtbl tr.cur td{background:var(--okbg)}
 
 </style>
 </head>
@@ -309,6 +323,19 @@ html,body{margin:0}
 <main id="main">
   <section id="v-house">
     <div class="pagehead"><h1>The house, phase by phase</h1><p>Turn it, zoom in, and move the sun. Point at a room to see how much sun it gets.</p></div>
+    <div class="rvbar" id="roofv" role="group" aria-label="Roof version">
+      <button type="button" data-rv="1" aria-pressed="false"><b>Version 1</b><small>Two slope roof, old style</small></button>
+      <button type="button" data-rv="2" aria-pressed="false"><b>Version 2</b><small>One slope, falls south</small></button>
+      <button type="button" data-rv="3" aria-pressed="false"><b>Version 3</b><small>One slope plus short porch roof</small></button>
+      <button type="button" data-rv="4" aria-pressed="false"><b>Version 4</b><small>High end faces the old house, falls east</small></button>
+    </div>
+    <p id="rvnote" class="meta" aria-live="polite"></p>
+    <div class="rcrow"><span class="rclab">Roof color</span><span id="roofc" role="group" aria-label="Roof color">
+      <button type="button" data-rc="gray" aria-pressed="false"><i style="background:#5c656b"></i>Modern gray</button>
+      <button type="button" data-rc="orange" aria-pressed="false"><i style="background:#e0873f"></i>Gray with orange trim</button>
+      <button type="button" data-rc="blue" aria-pressed="false"><i style="background:#5b93c2"></i>Blue</button>
+      <button type="button" data-rc="red" aria-pressed="false"><i style="background:#b04a3a"></i>Brick red</button>
+    </span></div>
     <div class="phs" id="phases" role="group" aria-label="Choose a phase">
       <button type="button" data-p="1" aria-pressed="false">Phase 1</button><button type="button" data-p="2" aria-pressed="false">Phase 2</button><button type="button" data-p="3" aria-pressed="false">Phase 3</button><button type="button" data-p="4" aria-pressed="false">Phase 4</button><button type="button" data-p="5" aria-pressed="false">Phase 5</button><button type="button" data-p="6" aria-pressed="false">Phase 6</button>
     </div>
@@ -349,6 +376,47 @@ html,body{margin:0}
     </div>
     <div class="card roofcard">
       <h3>Roof and post heights</h3>
+      <div class="vtblwrap"><table class="vtbl" id="vtbl">
+        <thead><tr><th>Version</th><th>Roof</th><th>Good for</th><th>Watch out</th></tr></thead>
+        <tbody>
+          <tr data-v="1"><td>Version 1</td><td>Two slopes meeting at a ridge in the middle. All posts 2.7 m.</td><td>The familiar shape. Any carpenter can build it.</td><td>Hot roof space. Two gutters. Slightly more roofing and truss steel.</td></tr>
+          <tr data-v="2"><td>Version 2</td><td>One slope, high north 3.8 m, low south 2.7 m.</td><td>Least roofing. The hot south wall is shaded. A window band lets hot air out.</td><td>The south wall takes the habagat rain.</td></tr>
+          <tr data-v="3"><td>Version 3</td><td>Same as Version 2, plus a short porch roof over the north entrance.</td><td>The Yolanda look in the pictures. A shaded, dry door.</td><td>The porch roof costs extra. It is built last.</td></tr>
+          <tr data-v="4"><td>Version 4</td><td>One slope. The high end, 4.0 m, faces the old house on the west. The low end, 2.7 m, is on the east. A short roof sits under the high edge on the west end.</td><td>The two tier Yolanda look. The short roof shades the hot west wall. Rain runs east, away from the old house.</td><td>The west takes the afternoon sun and the habagat rain, so keep the band above the short roof solid, with vents. Short 0.5 m eave on the south.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta"><b>The materials list and prices are for Version 2.</b> If you choose another version, the roofing, gutter, posts and cladding must be counted again before buying.</p>
+      <div data-rvs="3">
+        <h4>The short porch roof</h4>
+        <p class="meta">A low roof 1.8 m wide over the north side, where the entrance is. It slopes the other way, down toward the north, so the house has two tiers like the pictures. Five posts, 2 m apart, and one beam. The clear height under the beam is about 2.1 m. It shades the door and the north rooms and keeps the door dry. Its underside is wood color. It can be built last, in Phase 6 or in a later project, so it is not in the materials list yet.</p>
+      </div>
+      <div data-rvs="1">
+        <p class="meta">Two slopes meeting at a ridge in the middle, the old style. All six posts are the same height, 2.7 m above the floor. The ridge is about 4.0 m high. The slope is about 23 degrees, a rise of 1.3 m across half of the 6 m width. The roof edge sticks out 0.7 m on both long sides.</p>
+        <table class="posttbl"><thead><tr><th>Posts</th><th>Side</th><th>Height above the floor</th></tr></thead><tbody>
+          <tr><td class="tl lo">1 to 6</td><td>All around</td><td class="tl lo">2.7 m</td></tr></tbody></table>
+        <ul class="rlist">
+          <li><b>Rain.</b> Rain runs to both long sides, so you need a gutter and downspouts on the north and on the south.</li>
+          <li><b>Heat.</b> The space under the roof holds hot air. Put a ceiling and vents in the gable ends. There is no window band.</li>
+          <li><b>Wind.</b> The steeper slope sheds rain fast but catches more wind. Tie the roof to the posts with straps and anchor bolts.</li>
+          <li><b>Cost.</b> A little more roofing and more truss steel than a single slope.</li>
+        </ul>
+      </div>
+      <div data-rvs="4">
+        <h4>The short roof</h4>
+        <p class="meta">A low roof 1.8 m wide on the west end, under the high edge of the long roof, like the two tier houses in the pictures. It slopes down toward the west. Five posts, 1.5 m apart, and one beam. The clear height under the beam is about 2.1 m. It shades the hot west wall and its two windows. Its underside is wood color. It can be built last, in Phase 6 or in a later project, so it is not in the materials list yet.</p>
+        <p class="meta">The long slope falls toward the east. The high end, about 4.0 m, is on the west and faces the old house. The low end, 2.7 m, is on the east. The north and south walls stay 2.7 m, with a closed triangle of cladding above them. The roof edge sticks out 0.9 m on the east, 0.4 m on the west and 0.5 m on the north and south. The slope is about 9 degrees, a rise of 1.3 m across the 8 m length.</p>
+        <table class="posttbl"><thead><tr><th>Posts</th><th>Side</th><th>Height above the floor</th></tr></thead><tbody>
+          <tr><td class="tl hi">3 and 4</td><td>West end, high side, faces the old house</td><td class="tl hi">4.0 m</td></tr>
+          <tr><td class="tl">2 and 5</td><td>Middle</td><td class="tl">3.35 m</td></tr>
+          <tr><td class="tl lo">1 and 6</td><td>East end, low side</td><td class="tl lo">2.7 m</td></tr></tbody></table>
+        <ul class="rlist">
+          <li><b>Sun.</b> The west end takes the hot sun from 1 PM to 4 PM. The short roof, 1.8 m wide, shades that wall and its windows. The band above it is solid, with vent slots, not glass, so the afternoon sun does not heat the house. The south wall gets only a 0.5 m eave, so it gets more sun than in Version 2.</li>
+          <li><b>Rain.</b> The habagat rain comes from the southwest and hits the west and south walls. The short roof and the high edge take that rain on the west. The long roof sheds all its water to the low east end, one gutter with a downspout at each end, away from the old house. The short roof has its own gutter on the west side. Pipe that water away from the old house.</li>
+          <li><b>High end.</b> The 4.0 m wall faces the old house. Keep a clear gap between the two roofs for the wind and for the repair work.</li>
+          <li><b>Strong wind.</b> The high west edge faces the wind and the rain. Tie both roofs to the posts with straps and anchor bolts. Do not make the short roof wider than 1.8 m without extra bracing.</li>
+        </ul>
+      </div>
+      <div data-rvs="2 3">
       <p class="meta">The roof has one slope. It is high on the north side and low on the south side, so the posts on the two sides are not the same height.</p>
       <table class="posttbl">
         <thead><tr><th>Posts</th><th>Side</th><th>Height above the floor</th></tr></thead>
@@ -366,7 +434,9 @@ html,body{margin:0}
         <li><b>Wind and heat.</b> The high north side faces away from the habagat. The band of windows there stays dry, and wind passing over the roof pulls the hot air out through it. In the cooler northeast wind, the amihan, the same band lets the breeze through.</li>
         <li><b>Strong wind.</b> A low slope roof is lifted most at the low windward edge and at the high edge. Tie the roof to the posts with straps and anchor bolts along both edges. Do not make the south overhang longer than 0.9 m without extra bracing.</li>
       </ul>
-      <p class="meta">Move the sun in the 3D view and watch the south wall stay in shade under the roof. The carpenter should confirm the truss size and the footing of the tall posts.</p>
+      </div>
+      <h4>Where the septic tank is</h4><p class="meta">The septic tank is at the north east corner, behind the east end of the house. Guests come in by the north door at the west end, so they never walk near it. The pipe from the CR runs along the north wall, about 5 m. Keep people and vehicles off the tank cover, keep the vent pipe away from windows, and keep tree roots away. The sanitary inspector confirms the final spot and size.</p>
+      <p class="meta">Move the sun in the 3D view and see which walls stay in shade under the roof. The carpenter should confirm the truss size and the footing of the tall posts.</p>
     </div>
     <div class="card sunpanel">
       <h3>Sun and rooms</h3>
@@ -388,7 +458,7 @@ html,body{margin:0}
   <b>ProjectBalay</b><br>
   A Family Project by Mark Jumil, Yda Jane and Mamang Judy<br>
   Balugo, Imelda, Zamboanga Sibugay<br>
-  Version 1.4.0, created October 24, 2026, updated November 8, 2026
+  Version 1.5.0, created October 24, 2026, updated November 28, 2026
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -480,6 +550,7 @@ html,body{margin:0}
     var cladWallMat = metal(0xc9784a, ribWall);
     var cladMat = metal(0xc9784a, ribGable);
     var roofMat = metal(0x5b93c2, ribRoof);
+    var ribRoofV = ribTex(true), roofMatV = metal(0x5b93c2, ribRoofV);
     var capMat = new THREE.MeshStandardMaterial({ color: 0x2c4e69, roughness: 0.5, metalness: 0.2 });
     var fasciaMat = new THREE.MeshLambertMaterial({ color: 0xf1efe8 });
     var slabMat = new THREE.MeshLambertMaterial({ color: 0x9a978e });
@@ -498,7 +569,7 @@ html,body{margin:0}
       uv.needsUpdate = true;
     }
     function track(m, phase, roof) {
-      m.userData.phase = phase; m.userData.roof = !!roof;
+      m.userData.phase = phase; m.userData.roof = !!roof; m.userData.rv = curRv;
       m.castShadow = true; m.receiveShadow = true;
       house.add(m); parts.push(m); return m;
     }
@@ -529,9 +600,9 @@ html,body{margin:0}
     ground(-5.9, 0.02, 3.2, 4.4, 0.04, 1.2, 0xc9c3b3);
     ground(-3.45, 0.07, 3.2, 0.55, 0.14, 1.7, 0xb9b6ac);
     box(2, 0, 0.01, 0, 6.4, 0.02, 8.4, new THREE.MeshLambertMaterial({ color: 0x8c7556 }), false).castShadow = false;
-    box(4, -4.6, 0.06, 0.1, 1.4, 0.12, 1.0, new THREE.MeshLambertMaterial({ color: 0x8f8d86 }), false);
+    box(4, -4.4, 0.06, -5.2, 1.4, 0.12, 1.0, new THREE.MeshLambertMaterial({ color: 0x8f8d86 }), false);   /* septic tank cover, at the north east corner, away from the entrance */
     var vent = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.0, 8), new THREE.MeshLambertMaterial({ color: 0x5f6468 }));
-    vent.position.set(-4.95, 0.55, 0.1); vent.castShadow = true; vent.userData.phase = 4; house.add(vent); parts.push(vent);
+    vent.position.set(-4.95, 0.55, -5.2); vent.castShadow = true; vent.userData.phase = 4; house.add(vent); parts.push(vent);
 
     var trees = [];
     function tree(x, z, s) {
@@ -676,33 +747,105 @@ html,body{margin:0}
     wall('x', 1.5, -1, 1, 5, [{ c: -0.3, w: 0.9, t: 'arch' }]);
     wall('x', 1.5, 1, 3, 5, []);
 
-    /* posts and beams, built first. The three north posts are tall, the three south posts are low */
+    /* roof versions. 1 two slope. 2 one slope falling south. 3 same plus a short porch roof on the north. 4 one slope falling west toward the old house, plus the porch roof */
+    var RV = 2;
+    try { var q0 = parseInt(localStorage.getItem('bk_rv'), 10); if (q0 >= 1 && q0 <= 4) RV = q0; } catch (e0) {}
+    var SCHEMES = {
+      gray: { roof: 0x5c656b, cap: 0x2d3438, clad: 0x8e979b, fascia: 0xf4f2ec },
+      orange: { roof: 0x5c656b, cap: 0x2d3438, clad: 0xe0873f, fascia: 0xe9873f },
+      blue: { roof: 0x5b93c2, cap: 0x2c4e69, clad: 0xc9784a, fascia: 0xf1efe8 },
+      red: { roof: 0xb04a3a, cap: 0x6a2a22, clad: 0xd8cfc0, fascia: 0xf4f2ec }
+    };
+    var SCHEME = 'gray';
+    try { var sc0 = localStorage.getItem('bk_rc'); if (sc0 && SCHEMES[sc0]) SCHEME = sc0; } catch (e1) {}
+    var curRv = null;
+    function V(list, fn) { curRv = list; fn(); curRv = null; }
+    var RISE1 = 1.3, OV1 = 0.7, RISE4 = 1.3, OVW4 = 0.4, OVE4 = 0.9, OVSN4 = 0.5;
+    var PD = 1.8, pya = B + H + 0.02, pslope = 0.16, pang = Math.atan(pslope);
+    function yP(x) { return pya - (-3.08 - x) * pslope; }
+
     var concrete = new THREE.MeshLambertMaterial({ color: 0xa7a59d });
-    [[-3, -4], [3, -4], [-3, 4], [3, 4], [-3, 0], [3, 0]].forEach(function (p) {
-      var ph = p[0] < 0 ? B + H + RISE : B + H;
-      box(2, p[0], ph / 2, p[1], 0.28, ph, 0.28, concrete, false);
+    var gutMat = new THREE.MeshLambertMaterial({ color: 0xeeeeea, side: THREE.DoubleSide });
+    var pipeMat = new THREE.MeshLambertMaterial({ color: 0xe2e2dc });
+    var trussMat = new THREE.MeshLambertMaterial({ color: 0x4d555a });
+    var soffitMat = new THREE.MeshLambertMaterial({ color: 0xa8754a });
+    function bar(geo, x, y, z, rz, rx) {
+      var m = new THREE.Mesh(geo, trussMat);
+      m.position.set(x, y, z); m.rotation.z = rz || 0; m.rotation.x = rx || 0;
+      return track(m, 3, true);
+    }
+    var zr0 = -4 - OVE, zr1 = 4 + OVW, rdepth = zr1 - zr0, rzc = (zr0 + zr1) / 2;
+
+    /* posts. Version 1 all low. Versions 2 and 3 the north posts are tall. Version 4 the east posts are tall, the middle posts half, the west posts low */
+    function postH(v, x, z) { var lo = B + H; if (v === 1) return lo; if (v === 4) return lo + RISE4 * (z + 4) / 8; return x < 0 ? lo + RISE : lo; }
+    [[1], [2, 3], [4]].forEach(function (vs) {
+      [[-3, -4], [3, -4], [-3, 4], [3, 4], [-3, 0], [3, 0]].forEach(function (p) {
+        var h = postH(vs[0], p[0], p[1]), hf = (h - B).toFixed(2).replace(/0$/, '').replace(/\.$/, '');
+        V(vs, function () {
+          var m = box(2, p[0], h / 2, p[1], 0.28, h, 0.28, concrete, false);
+          m.userData.tag = { t: 'Concrete post, ' + hf + ' m', d: '0.28 x 0.28 m and ' + hf + ' m above the floor. Holds the roof frame. Phase 2.' };
+        });
+      });
     });
     box(2, 0, B + H - 0.125, -4, 6.28, 0.25, 0.2, concrete, false);
     box(2, 0, B + H - 0.125, 4, 6.28, 0.25, 0.2, concrete, false);
     box(2, -3, B + H - 0.125, 0, 0.2, 0.25, 8.28, concrete, false);
     box(2, 3, B + H - 0.125, 0, 0.2, 0.25, 8.28, concrete, false);
-    box(2, -3, B + H + RISE - 0.125, 0, 0.2, 0.25, 8.28, concrete, false);   /* high beam on the north posts, carries the roof */
+    V([2, 3], function () { box(2, -3, B + H + RISE - 0.125, 0, 0.2, 0.25, 8.28, concrete, false); });   /* high beam on the north posts, carries the roof */
+    V([4], function () {
+      box(2, 0, B + H + RISE4 - 0.125, 4, 6.28, 0.25, 0.2, concrete, false);   /* high beam on the west posts */
+      [-3, 3].forEach(function (xx) {
+        var L = Math.hypot(8, RISE4), m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.25, L), concrete);
+        m.position.set(xx, B + H + RISE4 / 2 - 0.125, 0); m.rotation.x = -Math.atan2(RISE4, 8); track(m, 2, false);
+      });
+    });
 
-    /* triangles of ribbed metal cladding above the east and west end walls */
-    function endTri(z, phase) {
-      var s = new THREE.Shape();
-      s.moveTo(-HALF, 0); s.lineTo(HALF, 0); s.lineTo(-HALF, RISE); s.closePath();
-      var m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: T, bevelEnabled: false }), cladMat);
-      m.position.set(0, B + H, z - T / 2);
-      track(m, phase, false);
-    }
-    endTri(-4, 3); endTri(4, 3);
+    /* Version 1, two slope roof */
+    V([1], function () {
+      var sh = new THREE.Shape(); sh.moveTo(-HALF, 0); sh.lineTo(HALF, 0); sh.lineTo(0, RISE1); sh.closePath();
+      [-4, 4].forEach(function (z) {
+        var m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false }), cladMat);
+        m.position.set(0, B + H, z - T / 2); track(m, 3, false);
+      });
+      var a1 = Math.atan2(RISE1, HALF), L1 = (HALF + OV1) / Math.cos(a1), yr = B + H + RISE1, ye = B + H - OV1 * RISE1 / HALF;
+      [-1, 1].forEach(function (sd) {
+        var cx = sd * (HALF + OV1) / 2, cy = (yr + ye) / 2;
+        var g = new THREE.BoxGeometry(L1, 0.06, rdepth); scaleUV(g, L1, 0.06, rdepth, L1, 0.9);
+        var m = new THREE.Mesh(g, roofMat); m.position.set(cx, cy + 0.05, rzc); m.rotation.z = -sd * a1; track(m, 3, true);
+        [zr0, zr1].forEach(function (zz) {
+          var fa = new THREE.Mesh(new THREE.BoxGeometry(L1, 0.14, 0.03), fasciaMat);
+          fa.position.set(cx, cy, zz); fa.rotation.z = -sd * a1; track(fa, 3, true);
+        });
+        var gx = sd * (HALF + OV1 + 0.07);
+        var gut = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, rdepth + 0.1, 16, 1, true, -Math.PI / 2, Math.PI), gutMat);
+        gut.rotation.x = Math.PI / 2; gut.position.set(gx, ye - 0.01, rzc); track(gut, 3, true);
+        var dh = ye - 0.3;
+        [zr0 + 0.25, zr1 - 0.25].forEach(function (zz) {
+          var dp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, dh, 10), pipeMat);
+          dp.position.set(gx, 0.2 + dh / 2, zz); track(dp, 3, true);
+          var el = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.4, 10), pipeMat);
+          el.rotation.z = Math.PI / 2; el.position.set(gx + sd * 0.2, 0.2, zz); track(el, 3, true);
+        });
+      });
+      var rc = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.08, rdepth), capMat);
+      rc.position.set(0, yr + 0.1, rzc); rc.userData.tag = { t: 'Ridge cap', d: 'Covers the ridge where the two slopes meet.' }; track(rc, 3, true);
+      [-3.7, -1.85, 0, 1.85, 3.7].forEach(function (z) {
+        bar(new THREE.BoxGeometry(2 * HALF, 0.08, 0.08), 0, B + H + 0.04, z, 0);
+        [-1, 1].forEach(function (sd) { bar(new THREE.BoxGeometry(HALF / Math.cos(a1), 0.08, 0.08), sd * HALF / 2, B + H + RISE1 / 2 - 0.03, z, -sd * a1); });
+        bar(new THREE.BoxGeometry(0.06, RISE1, 0.06), 0, B + H + RISE1 / 2, z, 0);
+      });
+    });
 
-    /* roof, one slope, going down toward the south */
+    /* Versions 2 and 3, one slope falling south */
     var ang = Math.atan2(RISE, 2 * HALF), hspan = 2 * HALF + OVS + OVN, slopeL = hspan / Math.cos(ang), rcx = (OVS - OVN) / 2;
     function yRoof(x) { return B + H + RISE - (x + HALF) * RISE / (2 * HALF); }
-    var zr0 = -4 - OVE, zr1 = 4 + OVW, rdepth = zr1 - zr0, rzc = (zr0 + zr1) / 2;
-    (function () {
+    V([2, 3], function () {
+      var sh = new THREE.Shape();
+      sh.moveTo(-HALF, 0); sh.lineTo(HALF, 0); sh.lineTo(-HALF, RISE); sh.closePath();
+      [-4, 4].forEach(function (z) {
+        var m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: T, bevelEnabled: false }), cladMat);
+        m.position.set(0, B + H, z - T / 2); track(m, 3, false);
+      });
       var g = new THREE.BoxGeometry(slopeL, 0.06, rdepth);
       scaleUV(g, slopeL, 0.06, rdepth, slopeL, 0.9);
       var m = new THREE.Mesh(g, roofMat);
@@ -716,11 +859,7 @@ html,body{margin:0}
         fa.position.set(rcx, yRoof(rcx), zz); fa.rotation.z = -ang;
         track(fa, 3, true);
       });
-    })();
-    /* one gutter on the low south side, a downspout at each end */
-    var gutMat = new THREE.MeshLambertMaterial({ color: 0xeeeeea, side: THREE.DoubleSide });
-    var pipeMat = new THREE.MeshLambertMaterial({ color: 0xe2e2dc });
-    (function () {
+      /* one gutter on the low south side, a downspout at each end */
       var gx = HALF + OVS + 0.07, eaveY = yRoof(HALF + OVS);
       var gut = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, rdepth + 0.1, 16, 1, true, -Math.PI / 2, Math.PI), gutMat);
       gut.rotation.x = Math.PI / 2; gut.position.set(gx, eaveY - 0.01, rzc); track(gut, 3, true);
@@ -731,29 +870,138 @@ html,body{margin:0}
         var el = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.4, 10), pipeMat);
         el.rotation.z = Math.PI / 2; el.position.set(gx + 0.2, 0.2, zz); track(el, 3, true);
       });
-    })();
-    var trussMat = new THREE.MeshLambertMaterial({ color: 0x4d555a });
-    function bar(geo, x, y, z, rz) {
-      var m = new THREE.Mesh(geo, trussMat);
-      m.position.set(x, y, z); m.rotation.z = rz || 0;
-      return track(m, 3, true);
-    }
-    [-3.7, -1.85, 0, 1.85, 3.7].forEach(function (z) {
-      bar(new THREE.BoxGeometry(2 * HALF, 0.08, 0.08), 0, B + H + 0.04, z, 0);
-      bar(new THREE.BoxGeometry(slopeL, 0.08, 0.08), rcx, yRoof(rcx) - 0.03, z, -ang);
-      bar(new THREE.BoxGeometry(0.06, RISE, 0.06), -HALF, B + H + RISE / 2, z, 0);
-      bar(new THREE.BoxGeometry(0.06, RISE / 2, 0.06), 0, B + H + RISE / 4, z, 0);
-      bar(new THREE.BoxGeometry(Math.hypot(HALF, RISE / 2), 0.06, 0.06), -HALF / 2, B + H + RISE / 4, z, Math.atan2(RISE / 2, HALF));
-    });
-
-    /* a band of windows high on the north wall, between the wall top and the roof. Lets hot air out and north light in */
-    (function () {
+      [-3.7, -1.85, 0, 1.85, 3.7].forEach(function (z) {
+        bar(new THREE.BoxGeometry(2 * HALF, 0.08, 0.08), 0, B + H + 0.04, z, 0);
+        bar(new THREE.BoxGeometry(slopeL, 0.08, 0.08), rcx, yRoof(rcx) - 0.03, z, -ang);
+        bar(new THREE.BoxGeometry(0.06, RISE, 0.06), -HALF, B + H + RISE / 2, z, 0);
+        bar(new THREE.BoxGeometry(0.06, RISE / 2, 0.06), 0, B + H + RISE / 4, z, 0);
+        bar(new THREE.BoxGeometry(Math.hypot(HALF, RISE / 2), 0.06, 0.06), -HALF / 2, B + H + RISE / 4, z, Math.atan2(RISE / 2, HALF));
+      });
+      /* a band of windows high on the north wall, between the wall top and the roof. Lets hot air out and north light in */
       var y0 = B + H + 0.05, y1 = B + H + RISE - 0.28, hh = y1 - y0, cy = (y0 + y1) / 2;
       box(4, -HALF, y0 + 0.03, 0, 0.12, 0.06, 8.28, frameMat, false);
       box(4, -HALF, y1 - 0.03, 0, 0.12, 0.06, 8.28, frameMat, false);
       [-4, -2.67, -1.33, 0, 1.33, 2.67, 4].forEach(function (z) { box(4, -HALF, cy, z, 0.12, hh, 0.07, frameMat, false); });
       box(4, -HALF, cy, 0, 0.06, hh - 0.1, 8.1, glassMat, false).castShadow = false;
-    })();
+    });
+
+    /* Version 4, one slope falling east, high end facing the old house on the west, plus a short roof under the high edge */
+    var wxs = 7.0, zaW = 4.08;
+    function yPW(z) { return pya - (z - zaW) * pslope; }
+    V([4], function () {
+      var a4 = Math.atan2(RISE4, 8), zE = -4 - OVE4, zW = 4 + OVW4, zc = (zE + zW) / 2, L4 = (zW - zE) / Math.cos(a4), wx = 2 * HALF + 2 * OVSN4;
+      function y4(z) { return B + H + RISE4 * (z + 4) / 8; }
+      var s4 = new THREE.Shape(); s4.moveTo(-4, 0); s4.lineTo(4, 0); s4.lineTo(4, RISE4); s4.closePath();
+      [-HALF, HALF].forEach(function (xx) {
+        var m = new THREE.Mesh(new THREE.ExtrudeGeometry(s4, { depth: T, bevelEnabled: false }), cladMat);
+        m.rotation.y = -Math.PI / 2; m.position.set(xx + T / 2, B + H, 0); track(m, 3, false);
+      });
+      var g4 = new THREE.BoxGeometry(wx, 0.06, L4); scaleUV(g4, wx, 0.06, L4, 0.9, L4);
+      var m4 = new THREE.Mesh(g4, roofMatV); m4.position.set(0, y4(zc) + 0.05 - 0.0, zc); m4.rotation.x = -a4; track(m4, 3, true);
+      var cap = new THREE.Mesh(new THREE.BoxGeometry(wx, 0.08, 0.24), capMat);
+      cap.position.set(0, y4(zW) + 0.1, zW - 0.1); track(cap, 3, true);
+      [-1, 1].forEach(function (sd) {
+        var fa = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, L4), fasciaMat);
+        fa.position.set(sd * wx / 2, y4(zc), zc); fa.rotation.x = -a4; track(fa, 3, true);
+      });
+      var fe = new THREE.Mesh(new THREE.BoxGeometry(wx, 0.16, 0.04), fasciaMat);
+      fe.position.set(0, y4(zE), zE); track(fe, 3, true);
+      var gz = zE - 0.07, ge = y4(zE) - 0.08;
+      var gt = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, wx + 0.1, 16, 1, true, Math.PI, Math.PI), gutMat);
+      gt.rotation.z = Math.PI / 2; gt.position.set(0, ge, gz); track(gt, 3, true);
+      var dh = ge - 0.3;
+      [-(HALF + OVSN4 - 0.25), HALF + OVSN4 - 0.25].forEach(function (xx) {
+        var dp = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, dh, 10), pipeMat);
+        dp.position.set(xx, 0.2 + dh / 2, gz); track(dp, 3, true);
+        var el = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.4, 10), pipeMat);
+        el.rotation.x = Math.PI / 2; el.position.set(xx, 0.2, gz - 0.2); track(el, 3, true);
+      });
+      [-2.7, -1.35, 0, 1.35, 2.7].forEach(function (x) {
+        bar(new THREE.BoxGeometry(0.08, 0.08, 8), x, B + H + 0.04, 0, 0);
+        bar(new THREE.BoxGeometry(0.08, 0.08, 8 / Math.cos(a4)), x, B + H + RISE4 / 2 - 0.03, 0, 0, -a4);
+        bar(new THREE.BoxGeometry(0.06, RISE4, 0.06), x, B + H + RISE4 / 2, 4, 0);
+        bar(new THREE.BoxGeometry(0.06, RISE4 / 2, 0.06), x, B + H + RISE4 / 4, 0, 0);
+      });
+      /* a solid band on the west end wall, above the short roof. No glass, because the west takes the afternoon sun. Leave vent slots in it */
+      var y0 = B + H + 0.05, y1 = B + H + RISE4 - 0.28, hh = y1 - y0, cy = (y0 + y1) / 2;
+      box(4, 0, cy, 4, 6, hh, 0.12, cladMat, false);
+      [-2.4, -1.2, 0, 1.2, 2.4].forEach(function (x) { box(4, x, cy, 4.07, 0.5, 0.12, 0.02, frameMat, false); });
+    });
+    /* the short roof on the west end, under the high edge of the long roof. Built last */
+    V([4], function () {
+      var zb = 4 + PD, rr = zb - zaW, pL = rr / Math.cos(pang), zc = (zaW + zb) / 2;
+      var g = new THREE.BoxGeometry(wxs, 0.06, pL); scaleUV(g, wxs, 0.06, pL, 0.9, pL);
+      var m = new THREE.Mesh(g, roofMatV); m.position.set(0, yPW(zc) + 0.05, zc); m.rotation.x = pang;
+      m.userData.tag = { t: 'Short roof sheets', d: 'The short, lower roof on the west end, under the high edge of the long roof. It slopes down toward the old house. Built last, Phase 6 or later.' };
+      track(m, 6, true);
+      box(6, 0, yPW(zb), zb, wxs, 0.16, 0.04, fasciaMat, false, true);
+      [-1, 1].forEach(function (sd) {
+        var fa = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.14, pL), fasciaMat);
+        fa.position.set(sd * wxs / 2, yPW(zc), zc); fa.rotation.x = pang; track(fa, 6, true);
+      });
+      var so = new THREE.Mesh(new THREE.BoxGeometry(wxs - 0.06, 0.025, pL), soffitMat);
+      so.position.set(0, yPW(zc) - 0.04, zc); so.rotation.x = pang;
+      so.userData.tag = { t: 'Short roof ceiling', d: 'Wood color underside of the short roof.' };
+      track(so, 6, true);
+      var pz = zb - 0.1, by = yPW(pz) - 0.25;
+      var bm = box(6, 0, by, pz, 6.4, 0.2, 0.16, concrete, false);
+      bm.userData.tag = { t: 'Short roof beam', d: 'Ties the five posts together and carries the short roof. Phase 6 or later.' };
+      [-3, -1.5, 0, 1.5, 3].forEach(function (x) {
+        var ph = by - 0.1, pm = box(6, x, ph / 2, pz, 0.18, ph, 0.18, concrete, false);
+        pm.userData.tag = { t: 'Short roof post', d: '0.18 x 0.18 m. Clear height under the beam is about 2.1 m. Phase 6 or later.' };
+      });
+      var gz = zb + 0.07;
+      var gt = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, wxs + 0.1, 16, 1, true, Math.PI, Math.PI), gutMat);
+      gt.rotation.z = Math.PI / 2; gt.position.set(0, yPW(zb) - 0.08, gz); track(gt, 6, true);
+      var dh = yPW(zb) - 0.35;
+      [-3.3, 3.3].forEach(function (xx) {
+        var dp = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, dh, 10), pipeMat);
+        dp.position.set(xx, 0.2 + dh / 2, gz); track(dp, 6, true);
+        var el = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 10), pipeMat);
+        el.rotation.x = Math.PI / 2; el.position.set(xx, 0.2, gz + 0.2); track(el, 6, true);
+      });
+    });
+
+    /* the short porch roof over the north entrance, versions 3 and 4. Built last */
+    V([3], function () {
+      var xa = -3.08, xb = -3 - PD, rr = xa - xb, pL = rr / Math.cos(pang), xc = (xa + xb) / 2;
+      var g = new THREE.BoxGeometry(pL, 0.06, rdepth); scaleUV(g, pL, 0.06, rdepth, pL, 0.9);
+      var m = new THREE.Mesh(g, roofMat); m.position.set(xc, yP(xc) + 0.05, rzc); m.rotation.z = pang;
+      m.userData.tag = { t: 'Porch roof sheets', d: 'The short roof over the north entrance. It slopes down toward the north. Built last, Phase 6 or later.' };
+      track(m, 6, true);
+      var fb = box(6, xb, yP(xb), rzc, 0.04, 0.16, rdepth, fasciaMat, false, true);
+      [zr0, zr1].forEach(function (zz) {
+        var fa = new THREE.Mesh(new THREE.BoxGeometry(pL, 0.14, 0.03), fasciaMat);
+        fa.position.set(xc, yP(xc), zz); fa.rotation.z = pang; track(fa, 6, true);
+      });
+      var so = new THREE.Mesh(new THREE.BoxGeometry(pL, 0.025, rdepth - 0.06), soffitMat);
+      so.position.set(xc, yP(xc) - 0.04, rzc); so.rotation.z = pang;
+      so.userData.tag = { t: 'Porch ceiling', d: 'Wood color underside of the porch roof.' };
+      track(so, 6, true);
+      var by = yP(-4.7) - 0.25;
+      var bm = box(6, -4.7, by, 0, 0.16, 0.2, 8.4, concrete, false);
+      bm.userData.tag = { t: 'Porch beam', d: 'Ties the five porch posts together and carries the porch roof. Phase 6 or later.' };
+      [-4, -2, 0, 2, 4].forEach(function (z) {
+        var ph = by - 0.1, pm = box(6, -4.7, ph / 2, z, 0.18, ph, 0.18, concrete, false);
+        pm.userData.tag = { t: 'Porch post', d: '0.18 x 0.18 m. Clear height under the beam is about 2.1 m. Phase 6 or later.' };
+      });
+      var gx = xb - 0.07;
+      var gut = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, rdepth + 0.1, 16, 1, true, -Math.PI / 2, Math.PI), gutMat);
+      gut.rotation.x = Math.PI / 2; gut.position.set(gx, yP(xb) - 0.08, rzc); track(gut, 6, true);
+      var dh = yP(xb) - 0.35;
+      [zr0 + 0.25, zr1 - 0.25].forEach(function (zz) {
+        var dp = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, dh, 10), pipeMat);
+        dp.position.set(gx, 0.2 + dh / 2, zz); track(dp, 6, true);
+        var el = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 10), pipeMat);
+        el.rotation.z = Math.PI / 2; el.position.set(gx - 0.2, 0.2, zz); track(el, 6, true);
+      });
+    });
+    function ovhFor(v) {
+      if (v === 1) return { S: [OV1, 0], N: [OV1, 0], E: [OVE, RISE1 / 2], W: [OVW, RISE1 / 2] };
+      if (v === 3) return { S: [OVS, 0], N: [PD, -0.255], E: [OVE, RISE / 2], W: [OVW, RISE / 2] };
+      if (v === 4) return { S: [OVSN4, RISE4 / 2], N: [OVSN4, RISE4 / 2], E: [OVE4, -0.146], W: [PD, -0.255] };
+      return { S: [OVS, 0], N: [OVN, RISE], E: [OVE, RISE / 2], W: [OVW, RISE / 2] };
+    }
 
     /* labels */
     function mkLabel(text, x, y, z, phase, kind) {
@@ -761,7 +1009,7 @@ html,body{margin:0}
       labelsEl.appendChild(el);
       return { el: el, v: new THREE.Vector3(x, y, z), phase: phase, kind: kind };
     }
-    function mkLabelH(text, x, y, z, phase, kind) { return mkLabel(text, -z, y, x, phase, kind); }
+    function mkLabelH(text, x, y, z, phase, kind, rv) { var l = mkLabel(text, -z, y, x, phase, kind); l.rv = rv; return l; }
     var labels = [
       mkLabelH("Mamang Judy's room", -1.5, 1, -2.5, 4, 'room'), mkLabelH('CR', -2, 1, 0.25, 4, 'room'), mkLabelH('Hall', 0, 1, 0.25, 5, 'room'),
       mkLabelH('Sala', -1.25, 1, 2.75, 5, 'room'), mkLabelH('Kitchen', 1.75, 1, 2.75, 5, 'room'), mkLabelH("Jumil's room", 1.5, 1, -2.5, 6, 'room'),
@@ -769,7 +1017,9 @@ html,body{margin:0}
       mkLabel('Old house', -11.5, 4.1, -1, 0, 'always'), mkLabel('Cable from old house', -6.2, 3.55, -0.9, 4, 'always'),
       mkLabel('National road 294\u00b0', -20, 1.2, -7, 0, 'always'), mkLabel('Municipal road 204\u00b0', 9, 1.2, 17, 0, 'always'),
       mkLabel('Neighbor house 111\u00b0', 17, 4.3, -1, 0, 'always'), mkLabel('Market direction 21\u00b0', -3, 1.5, -26, 0, 'always'),
-      mkLabel('North', 5.1, 0.6, 7.3, 0, 'always'), mkLabelH('Rain gutter, low side 2.7 m', 4.2, 2.6, -2, 3, 'always'), mkLabelH('High side 3.8 m', -3.5, 4.15, -2, 3, 'always'),
+      mkLabel('North', 5.1, 0.6, 7.3, 0, 'always'), mkLabelH('Septic tank', -4.4, 0.6, -5.2, 4, 'always'), mkLabelH('Rain gutter, low side 2.7 m', 4.2, 2.6, -2, 3, 'always', [2, 3]), mkLabelH('High side 3.8 m', -3.5, 4.15, -2, 3, 'always', [2, 3]),
+      mkLabelH('Ridge, about 4.0 m', 0, 4.4, -2, 3, 'always', [1]), mkLabelH('High west end, 4.0 m, faces the old house', 0, 4.5, 4.3, 3, 'always', [4]), mkLabelH('Low east end, 2.7 m', 0, 3.3, -5.1, 3, 'always', [4]),
+      mkLabelH('Short porch roof, built last', -4.9, 2.95, 0, 6, 'always', [3]), mkLabelH('Short roof, built last', 0, 2.95, 5.9, 6, 'always', [4]),
       mkLabelH('Concrete beam', -3, 2.62, -2.2, 2, 'walk'), mkLabelH('Concrete post', -3, 1.5, 0, 2, 'walk'), mkLabelH('Roof frame', 0, 3.5, -1.85, 3, 'walk')
     ];
 
@@ -796,16 +1046,39 @@ html,body{margin:0}
     var captions = {
       2: 'Phase 2. The concrete posts and the beams on top. The three posts on the north side are tall, 3.8 m, and the three on the south side are low, 2.7 m, so the roof can slope down to the south.',
       3: 'Phase 3. A single slope roof, high on the north side and low on the south side. Rain runs to one gutter on the south, with a downspout at each end. Ribbed metal cladding closes the east and west ends. There are no walls yet.',
-      4: "Phase 4. Walls, doors and windows of Mamang Judy's room and the CR, with the septic tank, the floor and the electric cable from the old house. A band of windows high on the north wall lets hot air out. Mamang Judy can move in.",
+      4: "Phase 4. Walls, doors and windows of Mamang Judy's room and the CR, with the septic tank at the north east corner, away from the entrance, the floor and the electric cable from the old house. A band of windows high on the north wall lets hot air out. Mamang Judy can move in.",
       5: 'Phase 5. The walls of the hall, sala and kitchen. The main door is on the north side. Only small windows face the afternoon sun at the west end.',
       6: "Phase 6 and later. Jumil's room and Yda Jane's room. The house is complete."
     };
+    var RVNOTE = {
+      1: 'Version 1. The old style two slope roof, with the ridge in the middle and all posts the same height.',
+      2: 'Version 2. One slope, high on the north side and low on the south side. This is the version the materials list is made for.',
+      3: 'Version 3. The Yolanda style. The long roof falls south, with a short porch roof over the north entrance, built last.',
+      4: 'Version 4. The high end of the long roof faces the old house on the west. The roof falls east, away from it. A short, lower roof sits under the high edge, on the west end.'
+    };
+    function capFor(p) {
+      var c = captions[p], pt = ' The short porch roof over the north entrance is built last, in Phase 6 or in a later project.';
+      if (RV === 1) {
+        if (p === 2) c = 'Phase 2. The concrete posts and the beams on top. All six posts are the same height, 2.7 m.';
+        if (p === 3) c = 'Phase 3. A two slope roof with the ridge in the middle. Rain runs to two gutters, one on each long side. Ribbed metal cladding closes the east and west gable ends. There are no walls yet.';
+        if (p === 4) c = c.replace(' A band of windows high on the north wall lets hot air out.', '');
+      } else if (RV === 3) {
+        if (p === 3) c = 'Phase 3. The long single slope roof, high on the north side and low on the south side. Rain runs to one gutter on the south. Ribbed metal cladding closes the east and west ends. There are no walls yet.';
+        if (p === 6) c = "Phase 6 and later. Jumil's room and Yda Jane's room, and the short porch roof over the north entrance. The house is complete.";
+      } else if (RV === 4) {
+        if (p === 2) c = 'Phase 2. The concrete posts and the beams on top. The two west posts, facing the old house, are the tallest, 4.0 m. The middle posts are 3.35 m. The two east posts are low, 2.7 m, so the roof can slope down to the east, away from the old house.';
+        if (p === 3) c = 'Phase 3. A single slope roof, high at the west end facing the old house and low at the east end. Rain runs to one gutter on the east end, away from the old house. Cladding closes the north and south sides above the walls. There are no walls yet.';
+        if (p === 4) c = c.replace('A band of windows high on the north wall lets hot air out.', 'A solid band with vent slots high on the west end wall lets hot air out.');
+        if (p === 6) c = "Phase 6 and later. Jumil's room and Yda Jane's room, and the short roof on the west end, under the high edge of the long roof. The house is complete.";
+      }
+      return c;
+    }
     function press(id, v) { document.getElementById(id).setAttribute('aria-pressed', String(v)); }
     function goSpot(s) { spot = s; wx = s.x; wy = s.y; wz = s.z; yaw = s.yaw; pitch = s.pitch; fovWalk = 72; }
     function apply() {
       var nowMs = performance.now();
       parts.forEach(function (p) {
-        var u = p.userData, pv = u.phase <= phase;
+        var u = p.userData, pv = u.phase <= phase && (!u.rv || u.rv.indexOf(RV) >= 0);
         if (u.by === undefined) {
           u.by = p.position.y;
           u.hh = (p.geometry && p.geometry.type === 'BoxGeometry' && !p.rotation.x && !p.rotation.z) ? p.geometry.parameters.height / 2 : 0;
@@ -816,7 +1089,7 @@ html,body{margin:0}
         if (u.wall) p.material = finish === 'clad' ? cladWallMat : wallMat;
       });
       labels.forEach(function (r) {
-        var show = r.phase <= phase && (r.kind === 'always' || (r.kind === 'room' && (inside || mode === 'walk')) || (r.kind === 'walk' && mode === 'walk'));
+        var show = r.phase <= phase && (!r.rv || r.rv.indexOf(RV) >= 0) && (r.kind === 'always' || (r.kind === 'room' && (inside || mode === 'walk')) || (r.kind === 'walk' && mode === 'walk'));
         r.el.hidden = !show;
       });
       Array.prototype.forEach.call(document.querySelectorAll('#phases button'), function (b) {
@@ -827,8 +1100,10 @@ html,body{margin:0}
       });
       press('inside', inside); press('turn', auto); press('walk', mode === 'walk');
       press('fBlock', finish === 'block'); press('fClad', finish === 'clad');
+      Array.prototype.forEach.call(document.querySelectorAll('#roofv button'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-rv')) === RV)); });
+      Array.prototype.forEach.call(document.querySelectorAll('#roofc button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rc') === SCHEME)); });
       spotsEl.hidden = mode !== 'walk';
-      document.getElementById('caption').textContent = captions[phase];
+      document.getElementById('caption').textContent = capFor(phase);
     }
     function setMode(m) {
       mode = m;
@@ -840,6 +1115,29 @@ html,body{margin:0}
     });
     spotsEl.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; goSpot(SPOTS[Number(b.getAttribute('data-spot'))]); apply();
+    });
+    function setScheme(k) {
+      SCHEME = k; var c = SCHEMES[k];
+      roofMat.color.setHex(c.roof); roofMatV.color.setHex(c.roof); capMat.color.setHex(c.cap); cladMat.color.setHex(c.clad); fasciaMat.color.setHex(c.fascia);
+      try { localStorage.setItem('bk_rc', k); } catch (e) {}
+      apply();
+    }
+    function setRV(v) {
+      RV = v; OVH = ovhFor(v); window.__bkRV = v;
+      try { localStorage.setItem('bk_rv', String(v)); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('bk-rv', { detail: v })); } catch (e) {}
+      Array.prototype.forEach.call(document.querySelectorAll('[data-rvs]'), function (n) { n.hidden = n.getAttribute('data-rvs').split(' ').indexOf(String(v)) < 0; });
+      Array.prototype.forEach.call(document.querySelectorAll('#vtbl tbody tr'), function (r) { r.classList.toggle('cur', Number(r.getAttribute('data-v')) === v); });
+      var nt = document.getElementById('rvnote'); if (nt) nt.textContent = RVNOTE[v];
+      apply(); buildHeat(); updateSun();
+    }
+    document.getElementById('roofv').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (phase < 3) phase = 6;
+      setRV(Number(b.getAttribute('data-rv')));
+    });
+    document.getElementById('roofc').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (b) setScheme(b.getAttribute('data-rc'));
     });
     document.getElementById('walk').addEventListener('click', function () { setMode(mode === 'walk' ? 'orbit' : 'walk'); });
     document.getElementById('inside').addEventListener('click', function () { inside = !inside; apply(); });
@@ -969,7 +1267,7 @@ html,body{margin:0}
     }
     function sunDirOf(sn) { var mb = sn.az - NORTH; return new THREE.Vector3(Math.sin(mb) * Math.cos(sn.alt), Math.sin(sn.alt), -Math.cos(mb) * Math.cos(sn.alt)); }
     var FAC = { N: 24, S: 204, E: 114, W: 294 }, FACN = { N: 'north wall', S: 'south wall', E: 'east end wall', W: 'west end wall' };
-    var OVH = { S: [OVS, 0], N: [OVN, RISE], E: [OVE, RISE / 2], W: [OVW, RISE / 2] };
+    var OVH = ovhFor(RV);
     function facStrength(f, sn) {
       if (sn.alt <= 0.05) return 0;
       var d = Math.abs(((sn.az / DEG - FAC[f]) + 540) % 360 - 180);
@@ -1087,8 +1385,9 @@ html,body{margin:0}
     var ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), hv = { x: 0.5, y: 0.5, cx: 0, cy: 0, in: false, dirty: false }, parX = 0, parY = 0, tipTimer = null, downAt = null;
     function tagOf(m) {
       var g = m.geometry, mt = m.material;
+      if (m.userData.tag) return m.userData.tag;
       if (mt === concrete) return (g.parameters && g.parameters.height > 2) ? { t: g.parameters.height > 3 ? 'Tall concrete post, north side' : 'Low concrete post, south side', d: g.parameters.height > 3 ? '0.28 x 0.28 m and 3.8 m above the floor. The three north posts hold the high side of the roof. Phase 2.' : '0.28 x 0.28 m and 2.7 m above the floor. The three south posts hold the low side of the roof. Phase 2.' } : { t: 'Concrete beam', d: 'Ties the posts together and carries the roof frame. Phase 2.' };
-      if (mt === roofMat) return { t: 'Roof sheets', d: 'Ribbed pre painted metal, 0.4 mm. Phase 3.' };
+      if (mt === roofMat || mt === roofMatV) return { t: 'Roof sheets', d: 'Ribbed pre painted metal, 0.4 mm. Phase 3.' };
       if (mt === cladMat) return { t: 'End triangle', d: 'Ribbed metal cladding above the east and west walls. Phase 3.' };
       if (mt === capMat) return { t: 'High edge cap', d: 'Covers the top edge of the roof on the north side.' };
       if (mt === fasciaMat) return { t: 'Fascia board', d: 'Closes the roof edge.' };
@@ -1186,7 +1485,7 @@ html,body{margin:0}
       }
     }
     setSeason(0);
-    resize(); apply(); requestAnimationFrame(frame);
+    resize(); setScheme(SCHEME); setRV(RV); requestAnimationFrame(frame);
   } catch (err) {
     var n = document.getElementById('nogl'); n.textContent = '3D view error: ' + err.message; n.hidden = false;
   }
@@ -1213,6 +1512,7 @@ html,body{margin:0}
     S: { n: 'south long wall', b: 204, roof: 'Low side of the roof, 2.7 m. Deep overhang 0.9 m, the rain gutter, low posts.', rooms: ["Jumil's room", "Yda Jane's room", 'Kitchen'] },
     W: { n: 'west end wall', b: 294, roof: 'Roof overhang 0.8 m to shade the hot afternoon sun.', rooms: ['Sala', 'Kitchen'] }
   };
+  var wlEls = [], postEls = [], arrowNS = [], arrowW = [], porchEls = [], shortEls = [];
   var root = el('g', { id: 'planZoom' }, svg), rot = el('g', { id: 'planRot' }, root), labs = [];
   /* rooms */
   ROOMS.forEach(function (q) {
@@ -1226,17 +1526,31 @@ html,body{margin:0}
   var dl = el('text', { x: -22, y: -27.2, 'class': 'tag door' }, rot); dl.textContent = 'Door'; labs.push({ e: dl, x: -22, y: -27.2 });
   /* posts, numbered clockwise from the north east corner */
   [[32, -24], [0, -24], [-32, -24], [-32, 24], [0, 24], [32, 24]].forEach(function (p, i) {
-    var g = el('g', { 'class': 'post ' + (p[1] < 0 ? 'tall' : 'low') }, rot); el('circle', { cx: p[0], cy: p[1], r: p[1] < 0 ? 3.8 : 3.0 }, g);
+    var g = el('g', { 'class': 'post ' + (p[1] < 0 ? 'tall' : 'low') }, rot); var cc = el('circle', { cx: p[0], cy: p[1], r: p[1] < 0 ? 3.8 : 3.0 }, g); postEls.push({ g: g, c: cc });
     var t = el('text', { x: p[0], y: p[1] }, g); t.textContent = String(i + 1); labs.push({ e: t, x: p[0], y: p[1] });
   });
+  /* septic tank at the north east corner, with the pipe from the CR. Away from the entrance */
+  el('polyline', { points: '-2,-24 -2,-27.5 41.6,-27.5 41.6,-29.7', 'class': 'sepipe' }, rot);
+  el('rect', { x: 36.6, y: -41.2, width: 10, height: 12, 'class': 'septic' }, rot);
+  var sp = el('text', { x: 41.6, y: -35, 'class': 'rtag sepl' }, rot); sp.textContent = 'Septic'; labs.push({ e: sp, x: 41.6, y: -35 });
   /* the roof slope: high on the north, low on the south */
-  el('line', { x1: 40, y1: -14, x2: 40, y2: 13, 'class': 'roofarrow' }, rot);
-  el('path', { d: 'M40 17 L37.2 11 L42.8 11 Z', 'class': 'roofhead' }, rot);
-  var rt = el('text', { x: 40, y: -18, 'class': 'rtag' }, rot); rt.textContent = 'High'; labs.push({ e: rt, x: 40, y: -18 });
-  var rb = el('text', { x: 40, y: 21, 'class': 'rtag' }, rot); rb.textContent = 'Low, rain'; labs.push({ e: rb, x: 40, y: 21 });
+  arrowNS.push(el('line', { x1: 40, y1: -14, x2: 40, y2: 13, 'class': 'roofarrow' }, rot));
+  arrowNS.push(el('path', { d: 'M40 17 L37.2 11 L42.8 11 Z', 'class': 'roofhead' }, rot));
+  var rt = el('text', { x: 40, y: -18, 'class': 'rtag' }, rot); rt.textContent = 'High'; labs.push({ e: rt, x: 40, y: -18 }); arrowNS.push(rt);
+  var rb = el('text', { x: 40, y: 21, 'class': 'rtag' }, rot); rb.textContent = 'Low, rain'; labs.push({ e: rb, x: 40, y: 21 }); arrowNS.push(rb);
+  /* version 4: the roof falls toward the west, the old house */
+  arrowW.push(el('line', { x1: -30, y1: 46, x2: 28, y2: 46, 'class': 'roofarrow' }, rot));
+  arrowW.push(el('path', { d: 'M34 46 L28 43.2 L28 48.8 Z', 'class': 'roofhead' }, rot));
+  var wh = el('text', { x: -22, y: 50.5, 'class': 'rtag' }, rot); wh.textContent = 'High, old house'; labs.push({ e: wh, x: -22, y: 50.5 }); arrowW.push(wh);
+  var wl = el('text', { x: 30, y: 50.5, 'class': 'rtag' }, rot); wl.textContent = 'Low, rain'; labs.push({ e: wl, x: 30, y: 50.5 }); arrowW.push(wl);
+  /* short porch roof, versions 3 and 4 */
+  porchEls.push(el('rect', { x: -35.2, y: -38.4, width: 68.8, height: 14.4, 'class': 'porchr' }, rot));
+  shortEls.push(el('rect', { x: -46.4, y: -28, width: 13.8, height: 56, 'class': 'porchr' }, rot));
+  var st = el('text', { x: -40, y: -31, 'class': 'rtag' }, rot); st.textContent = 'Short roof'; labs.push({ e: st, x: -40, y: -31 }); shortEls.push(st);
+  var pt = el('text', { x: 22, y: -36.2, 'class': 'rtag' }, rot); pt.textContent = 'Porch roof'; labs.push({ e: pt, x: 22, y: -36.2 }); porchEls.push(pt);
   /* wall names and compass letters */
   [['North wall, high 3.8 m', 'faces 24°', 0, -33], ['South wall, low 2.7 m', 'faces 204°', 0, 36], ['East end', 'faces 114°', 50, 0], ['West end', 'faces 294°', -50, 0]].forEach(function (w) {
-    var t = el('text', { x: w[2], y: w[3], 'class': 'wl' }, rot); t.innerHTML = '<tspan x="' + w[2] + '" dy="0">' + w[0] + '</tspan><tspan x="' + w[2] + '" dy="3.6" class="sm">' + w[1] + '</tspan>'; labs.push({ e: t, x: w[2], y: w[3] });
+    var t = el('text', { x: w[2], y: w[3], 'class': 'wl' }, rot); t.innerHTML = '<tspan x="' + w[2] + '" dy="0">' + w[0] + '</tspan><tspan x="' + w[2] + '" dy="3.6" class="sm">' + w[1] + '</tspan>'; labs.push({ e: t, x: w[2], y: w[3] }); wlEls.push(t);
   });
   [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) {
     var a = (c[1] - NORTHW) * Math.PI / 180, x = Math.sin(a) * 60, y = -Math.cos(a) * 60;
@@ -1276,6 +1590,31 @@ html,body{margin:0}
       else { st.textContent = 'Turn ' + (d > 0 ? 'left ' : 'right ') + Math.abs(Math.round(d)) + '° to line up'; st.className = 'ls'; }
     }
   }
+  var WN = {
+    1: ['North wall, 2.7 m', 'South wall, 2.7 m', 'East end', 'West end'],
+    2: ['North wall, high 3.8 m', 'South wall, low 2.7 m', 'East end', 'West end'],
+    3: ['North wall, high 3.8 m', 'South wall, low 2.7 m', 'East end', 'West end'],
+    4: ['North wall, 2.7 m', 'South wall, 2.7 m', 'East end, low 2.7 m', 'West end, high 4.0 m']
+  }, WF = ['faces 24°', 'faces 204°', 'faces 114°', 'faces 294°'], WXY = [[0, -33], [0, 36], [50, 0], [-50, 0]];
+  var PC = { 1: ['low', 'low', 'low', 'low', 'low', 'low'], 2: ['tall', 'tall', 'tall', 'low', 'low', 'low'], 3: ['tall', 'tall', 'tall', 'low', 'low', 'low'], 4: ['low', 'mid', 'tall', 'tall', 'mid', 'low'] };
+  var SR = {
+    1: { N: 'Eave of the roof, 2.7 m, with a gutter. Overhang 0.7 m.', S: 'Eave of the roof, 2.7 m, with a gutter. Overhang 0.7 m.', E: 'Gable end, the ridge is above the middle. Overhang 0.4 m.', W: 'Gable end. Overhang 0.8 m to shade the hot afternoon sun.' },
+    2: { N: 'High side of the roof, 3.8 m. Tall posts and a high window band.', S: 'Low side of the roof, 2.7 m. Deep overhang 0.9 m, the rain gutter, low posts.', E: 'Roof overhang 0.4 m. The sun here is in the morning only.', W: 'Roof overhang 0.8 m to shade the hot afternoon sun.' },
+    3: { N: 'High side of the roof, 3.8 m. Tall posts, a high window band and the short porch roof over the entrance.', S: 'Low side of the roof, 2.7 m. Deep overhang 0.9 m, the rain gutter, low posts.', E: 'Roof overhang 0.4 m. The sun here is in the morning only.', W: 'Roof overhang 0.8 m to shade the hot afternoon sun.' },
+    4: { N: 'Wall top 2.7 m with cladding above it, rising toward the west.', S: 'Wall top 2.7 m with cladding above it. Short 0.5 m overhang, so this wall gets more sun.', E: 'Low end of the roof, 2.7 m. Deep overhang 0.9 m, the rain gutter, low posts. Morning sun.', W: 'High end of the roof, 4.0 m, faces the old house. The short roof below it shades the wall from the hot afternoon sun.' }
+  };
+  function setPlanRV(v) {
+    wlEls.forEach(function (t, i) { var x = WXY[i][0]; t.innerHTML = '<tspan x="' + x + '" dy="0">' + WN[v][i] + '</tspan><tspan x="' + x + '" dy="3.6" class="sm">' + WF[i] + '</tspan>'; });
+    postEls.forEach(function (p, i) { var c = PC[v][i]; p.g.setAttribute('class', 'post ' + c); p.c.setAttribute('r', c === 'tall' ? 3.8 : c === 'mid' ? 3.4 : 3.0); });
+    arrowNS.forEach(function (n) { n.style.display = (v === 2 || v === 3) ? '' : 'none'; });
+    arrowW.forEach(function (n) { n.style.display = v === 4 ? '' : 'none'; });
+    porchEls.forEach(function (n) { n.style.display = v === 3 ? '' : 'none'; });
+    shortEls.forEach(function (n) { n.style.display = v === 4 ? '' : 'none'; });
+    Object.keys(SR[v]).forEach(function (k) { SIDES[k].roof = SR[v][k]; });
+    describe();
+  }
+  window.addEventListener('bk-rv', function (e) { setPlanRV(e.detail); });
+  setPlanRV(window.__bkRV || 2);
   var raf = 0;
   function tick() {
     raf = 0;
@@ -1349,7 +1688,7 @@ html,body{margin:0}
   var API_URL = 'https://script.google.com/macros/s/AKfycbyPR9PbKBwn3XBEN0gl8odaQQclHvUEghEBactUv7qFH9OE8L_Lb4WAWJ8DPZ6axiQv/exec';          /* paste the Web app URL from Apps Script between the quotes */
   var DEMO = /*DEMO*/false;             /* the demo build keeps everything on this device only */
   var SEED = /*SEED*/null;              /* sample materials, only inside the demo build */
-  var VERSION = '1.4.0', CREATED = 'October 24, 2026', UPDATED = 'November 8, 2026';
+  var VERSION = '1.5.0', CREATED = 'October 24, 2026', UPDATED = 'November 28, 2026';
   var PEOPLE = [{ id: 'mark', name: 'Mark Jumil' }, { id: 'yda', name: 'Yda Jane' }];
   var TITLES = ['Post footings', 'Concrete posts and beams', 'Roof over the whole house', "Mamang Judy's room, CR, septic tank and floor", 'Hall, sala and kitchen', "Jumil's room and Yda Jane's room"];
   var STATUS = [['todo', 'Not started'], ['buy', 'Buying materials'], ['build', 'Building'], ['done', 'Done']];
