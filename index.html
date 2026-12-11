@@ -291,6 +291,16 @@ html,body{margin:0}
 .rvbar button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;min-height:58px;text-align:left;line-height:1.25}
 .rvbar button small{font-weight:500;font-size:12px;opacity:.9;color:var(--muted)}.rvbar button[aria-pressed="true"] small{color:var(--onpine);opacity:.95}
 @media (max-width:640px){.rvbar{grid-template-columns:1fr 1fr}}
+.rvbar.c2{grid-template-columns:1fr 1fr}.rvbar.c3{grid-template-columns:repeat(3,1fr)}.rvbar.c3 button{min-height:48px}
+@media (max-width:640px){.rvbar.c3 button{padding:8px}}
+.pl2card h4{margin:16px 0 4px}.pl2card .meta{margin:4px 0}.pl2card .vtbl{min-width:520px}
+.w2{stroke:var(--fg);stroke-width:1.8;fill:none;stroke-linecap:square}.w2i{stroke-width:1.1}.w2win{stroke:#3a9be0;stroke-width:1.2;fill:none}.w2door{stroke:var(--gold);stroke-width:1.4;fill:none}
+.ghostr{fill:rgba(233,167,18,.12);stroke:var(--gold);stroke-width:.6;stroke-dasharray:2 1.5;pointer-events:none}.ens{fill:#a7c7d8;fill-opacity:.55;stroke:none;pointer-events:none}
+.tankc{fill:#cfe6f7;stroke:#1d7fd6;stroke-width:.7;pointer-events:none}.sept2{fill:#d9d3c1;stroke:var(--fg);stroke-width:.8;pointer-events:none}
+.u-water{fill:none;stroke:#1d7fd6;stroke-width:.9;stroke-linejoin:round;pointer-events:none}.u-waste{fill:none;stroke:#7a5230;stroke-width:1.5;stroke-linejoin:round;pointer-events:none}
+.u-elec{fill:none;stroke:#e07b00;stroke-width:.45;stroke-linejoin:round;pointer-events:none}.u-elec.cb2{stroke:#b35f00}.u-elec.cb3{stroke:#cf9a00}.u-elec.cb4{stroke:#8b6b2e;stroke-dasharray:1.6 1}
+.sym-l{fill:#ffe066;stroke:#7a5c00;stroke-width:.3;pointer-events:none}.sym-s{fill:#fff;stroke:#7a5c00;stroke-width:.3;pointer-events:none}.sym-o{fill:#b5c0c8;stroke:#4b565c;stroke-width:.3;pointer-events:none}.sym-o.gf{fill:#d9442f}.sym-p{fill:#9aa3a8;stroke:var(--fg);stroke-width:.4;pointer-events:none}
+.utkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0}.utkey i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
 .rcrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.rclab{font-weight:700;font-size:14px}
 #roofc{display:flex;gap:6px;flex-wrap:wrap}#roofc button{min-height:36px;padding:0 12px;font-size:14px}
 #roofc button i{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.35);margin-right:6px;vertical-align:-2px}
@@ -323,6 +333,16 @@ html,body{margin:0}
 <main id="main">
   <section id="v-house">
     <div class="pagehead"><h1>The house, phase by phase</h1><p>Turn it, zoom in, and move the sun. Point at a room to see how much sun it gets.</p></div>
+    <div class="rvbar c2" id="planv" role="group" aria-label="House layout">
+      <button type="button" data-pl="1" aria-pressed="false"><b>Plan 1</b><small>The original layout</small></button>
+      <button type="button" data-pl="2" aria-pressed="false"><b>Plan 2</b><small>New layout, 3 rooms, 2 CRs outside</small></button>
+    </div>
+    <p id="plnote" class="meta" aria-live="polite"></p>
+    <div class="rvbar c3" id="utl" role="group" aria-label="Pipes and wiring" hidden>
+      <button type="button" data-ut="water" aria-pressed="false"><b>Water pipes</b><small>Tanks and supply</small></button>
+      <button type="button" data-ut="waste" aria-pressed="false"><b>Waste pipes</b><small>To the septic tanks</small></button>
+      <button type="button" data-ut="elec" aria-pressed="false"><b>Wiring</b><small>Lights, switches, outlets</small></button>
+    </div>
     <div class="rvbar" id="roofv" role="group" aria-label="Roof version">
       <button type="button" data-rv="1" aria-pressed="false"><b>Version 1</b><small>Two slope roof, old style</small></button>
       <button type="button" data-rv="2" aria-pressed="false"><b>Version 2</b><small>One slope, falls south</small></button>
@@ -437,6 +457,61 @@ html,body{margin:0}
       </div>
       <h4>Where the septic tank is</h4><p class="meta">The septic tank is at the north east corner, behind the east end of the house. Guests come in by the north door at the west end, so they never walk near it. The pipe from the CR runs along the north wall, about 5 m. Keep people and vehicles off the tank cover, keep the vent pipe away from windows, and keep tree roots away. The sanitary inspector confirms the final spot and size.</p>
       <p class="meta">Move the sun in the 3D view and see which walls stay in shade under the roof. The carpenter should confirm the truss size and the footing of the tall posts.</p>
+    </div>
+    <div class="card pl2card" data-pls="2" hidden>
+      <h3>Plan 2, rooms, doors and windows</h3>
+      <p class="meta">Same 6 x 8 m shell, the same posts, beams and roof as Plan 1. Only the walls inside and the two CRs outside the south wall are new. North is at the top of the plan.</p>
+      <div class="vtblwrap"><table class="vtbl">
+        <thead><tr><th>Room</th><th>Size</th><th>Doors and windows</th></tr></thead>
+        <tbody>
+          <tr><td>Mamang Judy's room</td><td>about 4.0 x 2.5 m, 10 sq m</td><td>Door 0.9 x 2.1 m to the corridor. One window 1.2 m wide and 1.2 m high on the north wall.</td></tr>
+          <tr><td>Mamang Judy's CR</td><td>about 1.8 x 2.5 m</td><td>Door 0.7 x 2.1 m. High window 0.6 x 0.6 m on the north wall.</td></tr>
+          <tr><td>Sala</td><td>about 6.0 x 2.2 m, 13 sq m</td><td>Main door 0.9 x 2.1 m on the north wall. West door 0.9 x 2.1 m. Windows 1.2 x 1.2 m on the west and south walls.</td></tr>
+          <tr><td>Corridor</td><td>1.0 x 5.8 m</td><td>East door 0.9 x 2.1 m, for the kitchen later.</td></tr>
+          <tr><td>Jumil's room</td><td>about 2.9 x 2.5 m, 7 sq m</td><td>Door 0.8 x 2.1 m. Window 0.9 x 1.2 m on the south wall. Door 0.7 m to his own CR.</td></tr>
+          <tr><td>Yda Jane's room</td><td>about 2.9 x 2.5 m, 7 sq m</td><td>Door 0.8 x 2.1 m. Window 0.9 x 1.2 m on the south wall. Door 0.7 m to her own CR.</td></tr>
+          <tr><td>The two CRs on the south side</td><td>1.2 x 1.6 m each</td><td>Door 0.7 x 2.1 m. High window 0.6 x 0.6 m. Each has its own small roof.</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Standard sizes</h4>
+      <ul class="rlist">
+        <li><b>Doors.</b> All doors are 2.1 m high. Main and outside doors 0.9 m wide, bedroom doors 0.8 m, CR doors 0.7 m.</li>
+        <li><b>Windows.</b> All windows are 1.2 m high, with the sill 0.9 m above the floor, so the top lines up with the doors at 2.1 m. The width is 0.9 m or 1.2 m. CR windows are high, 0.6 x 0.6 m, with the sill at 1.5 m.</li>
+        <li><b>Closets.</b> The two small rooms are tight. A bed 1.4 x 1.9 m fits along one wall with a closet 0.6 m deep at its foot. Use hanging rods and shelves, not a big cabinet.</li>
+        <li><b>Not drawn.</b> Plan 1 keeps its first window sizes, as built in the model before.</li>
+      </ul>
+      <h4>Water</h4>
+      <ul class="rlist">
+        <li>Two tanks on stands 2.5 m high, about 1,000 liters each. The north east tank feeds Mamang Judy's CR. A stub goes on toward the future kitchen, and it crosses over the waste pipe with 0.3 m between them. The south tank sits between the two south CRs and feeds both.</li>
+        <li>3/4 inch pipe from each tank, 1/2 inch to the shower, lavatory and toilet. About <b data-utlen="water">0</b> m of water pipe in all.</li>
+        <li>A tank only 2.5 m up gives gentle pressure. A shower will run but weakly. A small booster pump or a taller stand fixes it.</li>
+        <li>Keep the water pipe at least 0.3 m away from the waste pipe, and above it where they cross.</li>
+      </ul>
+      <h4>Waste and septic</h4>
+      <ul class="rlist">
+        <li>4 inch pipe, sloping down at least 2 cm for each meter, with a 2 inch vent pipe at each toilet that goes above the roof. About <b data-utlen="waste">0</b> m of waste pipe in all.</li>
+        <li>The north east septic tank, the one already on the plan, takes Mamang Judy's CR. A second septic tank at the south east corner takes the two south CRs. Another way is one long pipe to the north east tank, but that is about 14 m more. A sanitary inspector or engineer must check the place and the size of both tanks, and their distance from any well and from the property line.</li>
+      </ul>
+      <h4>Electrical plan</h4>
+      <div class="vtblwrap"><table class="vtbl">
+        <thead><tr><th>Breaker</th><th>Serves</th><th>Size</th><th>Wire</th></tr></thead>
+        <tbody>
+          <tr><td>CB1</td><td>All 12 lights</td><td>15 A</td><td>2.0 sq mm (#14)</td></tr>
+          <tr><td>CB2</td><td>13 outlets in the three rooms, the corridor and the CRs. The CR outlets have a ground fault breaker.</td><td>20 A</td><td>3.5 sq mm (#12)</td></tr>
+          <tr><td>CB3</td><td>4 outlets in the sala</td><td>20 A</td><td>3.5 sq mm (#12)</td></tr>
+          <tr><td>CB4</td><td>Spare line to the east door, for the future kitchen</td><td>20 A</td><td>3.5 sq mm (#12)</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="rlist">
+        <li>The breaker panel is inside the sala, on the west wall, next to the meter outside. Main breaker 30 A, with two spare ways. The cable from the old house comes in on 5.5 sq mm (#10) wire. One ground rod.</li>
+        <li>Counts: 12 lights, 10 switches at 1.2 m high and 17 outlets at 0.3 m high. The wires run in conduit above the ceiling and down inside the walls.</li>
+        <li>Pipes and wires show in the 3D model only when you press See inside. In the plan above, the lines show with the same buttons.</li>
+      </ul>
+      <h4>Before you build</h4>
+      <ul class="rlist">
+        <li>This is a plan for discussion. A licensed plumber and a licensed electrician must check the pipes and the wiring, and the sanitary inspector the septic tanks.</li>
+        <li>The materials list and the prices are made for Plan 1. The posts, beams and roof stay the same, so those items are still right. The hollow blocks, floors, doors, windows, pipes and wires must be counted again for Plan 2.</li>
+      </ul>
     </div>
     <div class="card sunpanel">
       <h3>Sun and rooms</h3>
@@ -568,8 +643,11 @@ html,body{margin:0}
       }
       uv.needsUpdate = true;
     }
+    var PLAN = 2; try { var pq0 = parseInt(localStorage.getItem('bk_plan'), 10); if (pq0 === 1 || pq0 === 2) PLAN = pq0; } catch (ep0) {}
+    var curPl = null; function PL(list, fn) { curPl = list; fn(); curPl = null; }
+    window.__bkPlan = PLAN;
     function track(m, phase, roof) {
-      m.userData.phase = phase; m.userData.roof = !!roof; m.userData.rv = curRv;
+      m.userData.phase = phase; m.userData.roof = !!roof; m.userData.rv = curRv; m.userData.pl = curPl;
       m.castShadow = true; m.receiveShadow = true;
       house.add(m); parts.push(m); return m;
     }
@@ -680,16 +758,19 @@ html,body{margin:0}
       [-3, 0, -4, -1, 4, 0xd9b98c], [-3, -1, -1, 1.5, 4, 0xa7c7d8], [-1, 1, -1, 1.5, 5, 0xe6dfcf],
       [-3, 0.5, 1.5, 4, 5, 0xe9dcc2], [0.5, 3, 1.5, 4, 5, 0xdcdcd4], [0, 3, -4, -1, 6, 0xd9b98c], [1, 3, -1, 1.5, 6, 0xd9b98c]
     ];
-    floors.forEach(function (f) {
+    function drawFloors(list, pl) { PL(pl, function () { list.forEach(function (f) {
       var cx = (f[0] + f[1]) / 2, cz = (f[2] + f[3]) / 2, sx = f[1] - f[0], sz = f[3] - f[2];
       box(f[4], cx, B / 2, cz, sx, B, sz, slabMat, false);
       box(f[4], cx, B + 0.006, cz, sx, 0.012, sz, new THREE.MeshLambertMaterial({ color: f[5] }), false).castShadow = false;
-    });
+    }); }); }
+    drawFloors(floors, [1]);
 
     /* walls */
+    var hOv = 0, W2 = [];
     function wall(axis, c, t0, t1, phase, ops, ext) {
       ops = (ops || []).slice().sort(function (a, b) { return a.c - b.c; });
-      var e = T / 2, cur = t0 - e;
+      if (curPl && curPl.length === 1 && curPl[0] === 2) W2.push({ axis: axis, c: c, t0: t0, t1: t1, ops: ops.map(function (o) { return { c: o.c, w: o.w, t: o.t }; }), ext: !!ext });
+      var e = T / 2, cur = t0 - e, wtop = B + (hOv || H);
       function seg(a, b, ya, yb) {
         if (b - a < 0.001 || yb - ya < 0.001) return;
         var mid = (a + b) / 2, L = b - a, my = (ya + yb) / 2, hh = yb - ya;
@@ -704,9 +785,9 @@ html,body{margin:0}
         var lo = o.c - o.w / 2, hi = o.c + o.w / 2;
         var sill = o.t === 'win' ? (o.sill || 0.9) : 0;
         var head = o.head || 2.1;
-        seg(cur, lo, 0, B + H);
+        seg(cur, lo, 0, wtop);
         if (sill > 0) seg(lo, hi, 0, B + sill);
-        seg(lo, hi, B + head, B + H);
+        seg(lo, hi, B + head, wtop);
         cur = hi;
         var my = B + (sill + head) / 2, hh = head - sill;
         if (o.t === 'door') {
@@ -724,10 +805,11 @@ html,body{margin:0}
           }
         }
       });
-      seg(cur, t1 + e, 0, B + H);
+      seg(cur, t1 + e, 0, wtop);
     }
     var W = function (c, w) { return { c: c, w: w, t: 'win' }; };
     var D = function (c, w) { return { c: c, w: w, t: 'door' }; };
+    PL([1], function () {
     wall('x', -4, -3, 0, 4, [{ c: -1.5, w: 0.7, t: 'win', sill: 1.5, head: 2.0 }], true);
     wall('x', -4, 0, 3, 6, [{ c: 1.5, w: 0.7, t: 'win', sill: 1.5, head: 2.0 }], true);
     wall('z', -3, -4, -1, 4, [W(-2.5, 1.2)], true);
@@ -746,6 +828,7 @@ html,body{margin:0}
     wall('x', 1.5, -3, -1, 4, []);
     wall('x', 1.5, -1, 1, 5, [{ c: -0.3, w: 0.9, t: 'arch' }]);
     wall('x', 1.5, 1, 3, 5, []);
+    });
 
     /* roof versions. 1 two slope. 2 one slope falling south. 3 same plus a short porch roof on the north. 4 one slope falling west toward the old house, plus the porch roof */
     var RV = 2;
@@ -1003,13 +1086,214 @@ html,body{margin:0}
       return { S: [OVS, 0], N: [OVN, RISE], E: [OVE, RISE / 2], W: [OVW, RISE / 2] };
     }
 
+    /* ===== Plan 2, the new layout. Same posts, beams and roof. New floors, walls, CRs, water, waste and wiring ===== */
+    var FL2 = [
+      [-3, -0.5, -2.2, 1.8, 4, 0xd9b98c], [-3, -0.5, -4, -2.2, 4, 0xa7c7d8], [-0.5, 0.5, -4, 1.8, 5, 0xe6dfcf],
+      [-3, 3, 1.8, 4, 5, 0xe9dcc2], [0.5, 3, -1.1, 1.8, 6, 0xd9b98c], [0.5, 3, -4, -1.1, 6, 0xd9b98c],
+      [3, 4.6, -0.9, 0.3, 6, 0xa7c7d8], [3, 4.6, -3.6, -2.4, 6, 0xa7c7d8]
+    ];
+    drawFloors(FL2, [2]);
+    var UTD = { water: [], waste: [], elec: { runs: [], lights: [], switches: [], outlets: [], panel: [0.65, 3.88] }, tanks: [], septics: [], ghosts: [], vents: [] };
+    PL([2], function () {
+      /* standard sizes. Doors 2.1 m high. Windows 1.2 m high, sill 0.9 m, top at 2.1 m. CR windows high, 0.6 x 0.6 m, sill 1.5 m */
+      var HW = function (c) { return { c: c, w: 0.6, t: 'win', sill: 1.5, head: 2.1 }; };
+      /* outside walls */
+      wall('z', -3, -4, -2.2, 4, [HW(-3.1)], true);
+      wall('z', -3, -2.2, 1.8, 4, [W(-0.2, 1.2)], true);
+      wall('z', -3, 1.8, 4, 5, [D(3.2, 0.9)], true);
+      wall('x', -4, -3, -0.5, 4, [], true);
+      wall('x', -4, -0.5, 0.5, 5, [D(0, 0.9)], true);
+      wall('x', -4, 0.5, 3, 6, [], true);
+      wall('z', 3, -4, 1.8, 6, [D(-3.0, 0.7), W(-1.7, 0.9), D(-0.3, 0.7), W(1.15, 0.9)], true);
+      wall('z', 3, 1.8, 4, 5, [W(2.9, 1.2)], true);
+      wall('x', 4, -3, 3, 5, [W(-1.6, 1.2), D(1.8, 0.9)], true);
+      /* inside walls */
+      wall('x', 1.8, -3, -0.5, 4, []);
+      wall('x', -2.2, -3, -0.5, 4, []);
+      wall('z', -0.5, -2.2, 1.8, 4, [D(1.1, 0.9)]);
+      wall('z', -0.5, -4, -2.2, 4, [D(-3.1, 0.7)]);
+      wall('z', 0.5, -1.1, 1.8, 6, [D(0.7, 0.8)]);
+      wall('z', 0.5, -4, -1.1, 6, [D(-2.0, 0.8)]);
+      wall('x', -1.1, 0.5, 3, 6, []);
+      wall('x', 1.8, 0.5, 3, 6, []);
+      /* the two CRs outside the south wall, lower than the house, each with its own small roof */
+      hOv = 2.3;
+      [[-0.9, 0.3], [-3.6, -2.4]].forEach(function (cz) {
+        wall('z', 4.6, cz[0], cz[1], 6, [HW((cz[0] + cz[1]) / 2)], true);
+        wall('x', cz[0], 3, 4.6, 6, [], true);
+        wall('x', cz[1], 3, 4.6, 6, [], true);
+        var rf = box(6, 3.85, B + 2.3 + 0.03, (cz[0] + cz[1]) / 2, 1.9, 0.05, 1.5, roofMat, false, true);
+        rf.userData.tag = { t: 'CR roof', d: 'A small roof of the same sheets over the CR outside the south wall. It slopes away from the house.' };
+      });
+      hOv = 0;
+      /* things for later, drawn as gold boxes */
+      var ghostMat = new THREE.MeshLambertMaterial({ color: 0xe9a712, transparent: true, opacity: 0.28, depthWrite: false });
+      function ghost(x0, x1, z0, z1, name) {
+        var g = box(6, (x0 + x1) / 2, 0.05, (z0 + z1) / 2, x1 - x0, 0.06, z1 - z0, ghostMat, false);
+        g.castShadow = false; g.receiveShadow = false; g.userData.tag = { t: name, d: 'For later. It is not part of this build.' };
+        var eg = new THREE.LineSegments(new THREE.EdgesGeometry(g.geometry), new THREE.LineBasicMaterial({ color: 0xb07a00 }));
+        eg.position.copy(g.position); eg.userData.phase = 6; eg.userData.pl = [2]; house.add(eg); parts.push(eg);
+        UTD.ghosts.push({ x0: x0, x1: x1, z0: z0, z1: z1, n: name });
+      }
+      ghost(-1.4, 2.8, -6.4, -4.1, 'Future kitchen');
+      ghost(3, 4.6, -6.0, -4.2, 'Future laundry and CR');
+      ghost(-2.6, 2.6, 4.1, 6.1, 'Future west porch or parking');
+    });
+
+    /* helpers for pipes and wires, drawn between points (x, y, z in house coordinates) */
+    var mWater = new THREE.MeshLambertMaterial({ color: 0x1d7fd6 }), mWaste = new THREE.MeshLambertMaterial({ color: 0x6e4a2c }),
+      mElec = new THREE.MeshLambertMaterial({ color: 0xe07b00 }), mTank = new THREE.MeshLambertMaterial({ color: 0x2f6fb5 }),
+      mSteel = new THREE.MeshLambertMaterial({ color: 0x6d767b });
+    var V3 = THREE.Vector3;
+    function prep3(m, ph, layer, tag) {
+      m.userData.phase = ph; m.userData.pl = [2]; if (layer) m.userData.layer = layer; if (tag) m.userData.tag = tag;
+      m.castShadow = false; m.receiveShadow = false; house.add(m); parts.push(m); return m;
+    }
+    function cyl3(a, b, r, mat, ph, layer, tag) {
+      var A = new V3(a[0], a[1], a[2]), Bp = new V3(b[0], b[1], b[2]), d = Bp.clone().sub(A), len = d.length(); if (len < 0.002) return null;
+      var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8), mat);
+      m.position.copy(A).add(Bp).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize());
+      return prep3(m, ph, layer, tag);
+    }
+    function joint3(p, r, mat, ph, layer, tag) {
+      var m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.2, 8, 6), mat); m.position.set(p[0], p[1], p[2]); return prep3(m, ph, layer, tag);
+    }
+    function path3(pts, r, mat, ph, layer, tag) {
+      for (var i = 0; i < pts.length - 1; i++) cyl3(pts[i], pts[i + 1], r, mat, ph, layer, tag);
+      for (var j = 1; j < pts.length - 1; j++) joint3(pts[j], r, mat, ph, layer, tag);
+    }
+    var TG_W = { t: 'Water pipe', d: 'Blue pipe, 3/4 inch from the tank and 1/2 inch to each fixture. PVC or PPR. Have a plumber check it.' };
+    var TG_S = { t: 'Waste pipe', d: '4 inch PVC to the septic tank, sloping down at least 2 cm for every meter. Have a plumber check it.' };
+    var TG_E = { t: 'Electric wire', d: 'Wire in conduit. Lights 2.0 sq mm, outlets 3.5 sq mm. Have a licensed electrician check it.' };
+
+    function addWater(pts, r, ph) { path3(pts, r, mWater, ph, 'water', TG_W); UTD.water.push({ pts: pts.map(function (q) { return [q[0], q[2]]; }), y: pts.map(function (q) { return q[1]; }), ph: ph }); }
+    function addWaste(pts, r, ph) { path3(pts, r, mWaste, ph, 'waste', TG_S); UTD.waste.push({ pts: pts.map(function (q) { return [q[0], q[2]]; }), y: pts.map(function (q) { return q[1]; }), ph: ph }); }
+
+    PL([2], function () {
+      /* water tanks on stands, 2.5 m high */
+      function tank(x, z, n, ph) {
+        [[-0.4, -0.4], [0.4, -0.4], [-0.4, 0.4], [0.4, 0.4]].forEach(function (o) { var lg = box(ph, x + o[0], 1.25, z + o[1], 0.07, 2.5, 0.07, mSteel, false); lg.userData.tag = { t: 'Tank stand', d: 'Steel or concrete stand, 2.5 m high. The higher the tank, the stronger the water pressure.' }; });
+        var pl = box(ph, x, 2.53, z, 1.1, 0.06, 1.1, mSteel, false); pl.userData.tag = { t: 'Tank stand', d: 'Steel or concrete stand, 2.5 m high. The higher the tank, the stronger the water pressure.' };
+        var t = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.0, 20), mTank); t.position.set(x, 3.06, z);
+        t.userData.phase = ph; t.userData.pl = [2]; t.userData.tag = { t: n, d: 'About 1,000 liters. Fill it from the pump or the rain. The water falls to the CR by itself, so the pressure is gentle.' };
+        t.castShadow = true; house.add(t); parts.push(t);
+        UTD.tanks.push({ x: x, z: z, n: n, ph: ph });
+      }
+      tank(-5.6, -3.1, 'Water tank, north east', 4);
+      tank(5.5, -1.65, 'Water tank, south', 6);
+      /* second septic tank, south east */
+      var s2 = box(6, 7.6, 0.06, -1.9, 1.4, 0.12, 1.0, new THREE.MeshLambertMaterial({ color: 0x8f8d86 }), false);
+      s2.userData.tag = { t: 'Second septic tank', d: 'Takes the waste of the two CRs on the south side. Keep it away from any well and from the property line. Ask the sanitary inspector.' };
+      UTD.septics.push({ x0: 6.9, x1: 8.3, z0: -2.4, z1: -1.4, n: 'Septic 2' });
+
+      /* fixtures. White boxes, simple on purpose */
+      var WHITE = 0xf2f2ee;
+      function fx(ph, x, y, z, sx, sy, sz, color, name) { var m = box(ph, x, y, z, sx, sy, sz, new THREE.MeshLambertMaterial({ color: color }), false); m.userData.tag = { t: name, d: 'Fixture. Placed to show where the pipes end.' }; return m; }
+      /* Mamang Judy's CR */
+      fx(4, -2.4, 0.32, -3.5, 0.38, 0.4, 0.5, WHITE, 'Toilet'); fx(4, -2.4, 0.62, -3.78, 0.36, 0.4, 0.16, WHITE, 'Toilet tank');
+      fx(4, -1.4, 0.16, -3.6, 0.8, 0.06, 0.8, 0xc6d4da, 'Shower floor'); fx(4, -1.4, 1.95, -3.88, 0.12, 0.06, 0.12, 0x9aa3a8, 'Shower head');
+      fx(4, -2.82, 0.8, -2.6, 0.3, 0.12, 0.45, WHITE, 'Lavatory');
+      /* the CR of Jumil, 1.2 x 1.6 m, and the CR of Yda Jane */
+      fx(6, 4.25, 0.32, 0.0, 0.5, 0.4, 0.38, WHITE, 'Toilet'); fx(6, 4.43, 0.62, 0.0, 0.16, 0.4, 0.36, WHITE, 'Toilet tank');
+      fx(6, 4.2, 0.16, -0.5, 0.6, 0.06, 0.6, 0xc6d4da, 'Shower floor'); fx(6, 4.5, 1.95, -0.5, 0.06, 0.06, 0.12, 0x9aa3a8, 'Shower head');
+      fx(6, 4.25, 0.32, -3.3, 0.5, 0.4, 0.38, WHITE, 'Toilet'); fx(6, 4.43, 0.62, -3.3, 0.16, 0.4, 0.36, WHITE, 'Toilet tank');
+      fx(6, 4.2, 0.16, -2.8, 0.6, 0.06, 0.6, 0xc6d4da, 'Shower floor'); fx(6, 4.5, 1.95, -2.8, 0.06, 0.06, 0.12, 0x9aa3a8, 'Shower head');
+    });
+
+    /* water. The tank pipe comes to the north wall of the CR. A stub goes on toward the future kitchen */
+    addWater([[-5.6, 2.5, -3.1], [-5.6, 0.12, -3.1], [-3.2, 0.12, -3.1], [-3.2, 0.45, -3.1], [-2.85, 0.45, -3.1]], 0.026, 4);
+    addWater([[-2.85, 0.45, -3.1], [-2.85, 0.45, -3.88], [-1.4, 0.45, -3.88], [-1.4, 1.35, -3.88]], 0.02, 4);
+    addWater([[-2.85, 0.45, -3.1], [-2.85, 0.45, -2.6], [-2.85, 0.7, -2.6]], 0.02, 4);
+    addWater([[-3.2, 0.12, -3.1], [-3.2, 0.12, -4.3], [-1.4, 0.12, -4.3]], 0.02, 6);
+    addWater([[5.5, 2.5, -1.65], [5.5, 0.12, -1.65], [4.9, 0.12, -1.65]], 0.026, 6);
+    addWater([[4.9, 0.12, -1.65], [4.9, 0.12, -0.5], [4.5, 0.12, -0.5], [4.5, 1.35, -0.5]], 0.02, 6);
+    addWater([[4.9, 0.12, -1.65], [4.9, 0.12, -2.8], [4.5, 0.12, -2.8], [4.5, 1.35, -2.8]], 0.02, 6);
+    /* waste and vents. The toilets go to the septic tanks. The water for the shower and lavatory goes the same way */
+    addWaste([[-2.4, 0.1, -3.5], [-2.4, 0.07, -4.9], [-3.7, 0.07, -4.9]], 0.05, 4);
+    addWaste([[4.25, 0.1, 0.0], [4.7, 0.07, 0.0], [6.6, 0.07, 0.0], [6.6, 0.07, -1.9], [6.9, 0.07, -1.9]], 0.05, 6);
+    addWaste([[4.25, 0.1, -3.3], [4.7, 0.07, -3.3], [6.6, 0.07, -3.3], [6.6, 0.07, -1.9]], 0.05, 6);
+    [[-2.9, 4.2, -3.92, 4], [4.45, 3.0, 0.2, 6], [4.45, 3.0, -3.45, 6]].forEach(function (v) {
+      cyl3([v[0], 0.12, v[2]], [v[0], v[1], v[2]], 0.025, mWaste, v[3], 'waste', { t: 'Vent pipe', d: '2 inch pipe that goes above the roof so the toilet drains smoothly and the smell goes up.' });
+      UTD.vents.push([v[0], v[2]]);
+    });
+
+    /* wiring. Ceiling runs, with drops to the switches and outlets */
+    (function () {
+      var E = UTD.elec, lightM = new THREE.MeshBasicMaterial({ color: 0xffe066 });
+      function phAt(x, z) { if (x > 3.0 || (x > 0.5 && z < 1.8)) return 6; if (x < -0.5 && x > -3.1 && z < 1.8 && z > -4.1) return 4; return 5; }
+      var RUNS = [
+        { cb: 'CB1', y: 2.74, ph: 4, pts: [[0.65, 3.85], [0.65, 2.9], [0.15, 2.9], [0.15, -3.1]] },
+        { cb: 'CB1', y: 2.74, ph: 5, pts: [[0.15, 2.9], [-1.8, 2.9]] }, { cb: 'CB1', y: 2.74, ph: 5, pts: [[0.15, 2.9], [1.8, 2.9]] },
+        { cb: 'CB1', y: 2.74, ph: 5, pts: [[-1.8, 2.9], [-1.8, 3.2], [-3.5, 3.2]] },
+        { cb: 'CB1', y: 2.74, ph: 4, pts: [[0.15, 1.1], [-1.75, 1.1], [-1.75, -0.2]] }, { cb: 'CB1', y: 2.74, ph: 4, pts: [[0.15, -3.1], [-1.75, -3.1]] },
+        { cb: 'CB1', y: 2.74, ph: 6, pts: [[0.15, 0.7], [1.75, 0.7], [1.75, 0.35], [3.8, 0.35], [3.8, -0.4]] },
+        { cb: 'CB1', y: 2.74, ph: 6, pts: [[0.15, -2.0], [1.75, -2.0], [1.75, -2.55], [3.8, -2.55], [3.8, -3.0]] },
+        { cb: 'CB2', y: 2.66, ph: 4, pts: [[0.65, 3.85], [0.65, 3.55], [-0.15, 3.55], [-0.15, -3.6]] },
+        { cb: 'CB3', y: 2.58, ph: 5, pts: [[0.65, 3.85], [0.65, 3.7], [-2.9, 3.7]] }, { cb: 'CB3', y: 2.58, ph: 5, pts: [[0.65, 3.7], [2.9, 3.7]] },
+        { cb: 'CB4', y: 2.5, ph: 5, pts: [[0.65, 3.85], [0.65, 3.8], [0.3, 3.8], [0.3, -3.8]] }
+      ];
+      var LIGHTS = [[-1.8, 2.9], [0, 2.9], [1.8, 2.9], [0.15, -0.5], [0.15, -2.5], [-1.75, -0.2], [-1.75, -3.1], [1.75, 0.35], [1.75, -2.55], [-3.5, 3.2], [3.8, -0.4], [3.8, -3.0]];
+      var SWITCHES = [[-2.9, 2.6], [1.0, 3.9], [-0.45, 1.4], [-0.6, 0.4], [-0.6, -2.4], [0.6, 0.1], [0.6, -1.3], [3.2, -0.8], [3.2, -2.5], [-2.9, 3.8]];
+      var OUTLETS = [[-2.9, 2.3, 'CB3'], [-1.5, 3.9, 'CB3'], [2.6, 3.9, 'CB3'], [2.9, 2.1, 'CB3'], [0.45, -3.6, 'CB2'],
+        [-2.9, 1.2, 'CB2'], [-1.2, 1.7, 'CB2'], [-1.2, -2.1, 'CB2'], [-0.6, -3.7, 'CB2'],
+        [0.6, 1.5, 'CB2'], [1.8, 1.7, 'CB2'], [1.8, -1.0, 'CB2'], [0.6, -3.2, 'CB2'], [1.8, -1.2, 'CB2'], [1.8, -3.9, 'CB2'], [3.2, 0.2, 'CB2'], [3.2, -3.5, 'CB2']];
+      var GF = { '-0.6,-3.7': 1, '3.2,0.2': 1, '3.2,-3.5': 1 };
+      function samples(cb) {
+        var out = [];
+        RUNS.forEach(function (r) { if (r.cb !== cb) return; for (var i = 0; i < r.pts.length - 1; i++) {
+          var a = r.pts[i], b = r.pts[i + 1], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.4));
+          for (var k = 0; k <= n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, r.y]);
+        } });
+        return out;
+      }
+      function nearest(list, x, z) { var best = null, bd = 1e9; list.forEach(function (q) { var d = Math.hypot(q[0] - x, q[1] - z); if (d < bd) { bd = d; best = q; } }); return best; }
+      RUNS.forEach(function (r) {
+        path3(r.pts.map(function (q) { return [q[0], r.y, q[1]]; }), 0.016, mElec, r.ph, 'elec', TG_E);
+        E.runs.push({ cb: r.cb, pts: r.pts, ph: r.ph });
+      });
+      /* the panel, inside the sala on the west wall, with the wires coming up to the ceiling */
+      PL([2], function () {
+        var pn = box(4, 0.65, 1.5, 3.86, 0.34, 0.46, 0.1, new THREE.MeshLambertMaterial({ color: 0x9aa3a8 }), false);
+        pn.userData.tag = { t: 'Breaker panel', d: 'Main breaker 30 A and four branch breakers, with two spare ways. The meter is outside, on the west wall.' }; pn.userData.layer = 'elec';
+      });
+      [['CB1', 2.74, 0.60], ['CB2', 2.66, 0.65], ['CB3', 2.58, 0.7], ['CB4', 2.5, 0.72]].forEach(function (c) { cyl3([c[2], 1.7, 3.85], [c[2], c[1], 3.85], 0.016, mElec, 4, 'elec', TG_E); });
+      var ceilLights = samples('CB1');
+      LIGHTS.forEach(function (l) {
+        var m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), lightM); m.position.set(l[0], 2.66, l[1]);
+        prep3(m, phAt(l[0], l[1]), 'elec', { t: 'Light', d: 'Ceiling light. LED. On the 15 A lights breaker.' });
+        E.lights.push([l[0], l[1], phAt(l[0], l[1])]);
+      });
+      SWITCHES.forEach(function (sw) {
+        var ph = phAt(sw[0], sw[1]), a = nearest(ceilLights, sw[0], sw[1]);
+        cyl3([a[0], 2.74, a[1]], [sw[0], 2.74, sw[1]], 0.012, mElec, ph, 'elec', TG_E);
+        cyl3([sw[0], 2.74, sw[1]], [sw[0], 1.2, sw[1]], 0.012, mElec, ph, 'elec', TG_E);
+        var m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.04), new THREE.MeshLambertMaterial({ color: 0xffffff })); m.position.set(sw[0], 1.2, sw[1]);
+        prep3(m, ph, 'elec', { t: 'Switch', d: 'Wall switch at 1.2 m above the floor.' });
+        E.switches.push([sw[0], sw[1], ph, a[0], a[1]]);
+      });
+      OUTLETS.forEach(function (o) {
+        var ph = phAt(o[0], o[1]), cbY = { CB2: 2.66, CB3: 2.58 }[o[2]], a = nearest(samples(o[2]), o[0], o[1]), gf = !!GF[o[0] + ',' + o[1]];
+        cyl3([a[0], cbY, a[1]], [o[0], cbY, o[1]], 0.012, mElec, ph, 'elec', TG_E);
+        cyl3([o[0], cbY, o[1]], [o[0], 0.3, o[1]], 0.012, mElec, ph, 'elec', TG_E);
+        var m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.05), new THREE.MeshLambertMaterial({ color: gf ? 0xd9442f : 0xb5c0c8 })); m.position.set(o[0], 0.3, o[1]);
+        prep3(m, ph, 'elec', { t: gf ? 'Outlet with GFCI' : 'Outlet', d: gf ? 'Wet room outlet with a ground fault breaker, 0.3 m above the floor.' : 'Wall outlet, 0.3 m above the floor.' });
+        E.outlets.push([o[0], o[1], ph, o[2], gf ? 1 : 0, a[0], a[1]]);
+      });
+    })();
+    window.__bkW2 = W2; window.__bkUT = UTD;
+    (function () {
+      function len(list) { var t = 0; list.forEach(function (p) { for (var i = 0; i < p.pts.length - 1; i++) { var a = p.pts[i], b = p.pts[i + 1], ya = p.y[i], yb = p.y[i + 1]; t += Math.sqrt(Math.pow(b[0] - a[0], 2) + Math.pow(b[1] - a[1], 2) + Math.pow(yb - ya, 2)); } }); return t; }
+      UTD.len = { water: len(UTD.water), waste: len(UTD.waste) };
+      Array.prototype.forEach.call(document.querySelectorAll('[data-utlen]'), function (n) { n.textContent = String(Math.round(UTD.len[n.getAttribute('data-utlen')])); });
+    })();
+
     /* labels */
     function mkLabel(text, x, y, z, phase, kind) {
       var el = document.createElement('div'); el.className = 'lab'; el.textContent = text; el.hidden = true;
       labelsEl.appendChild(el);
       return { el: el, v: new THREE.Vector3(x, y, z), phase: phase, kind: kind };
     }
-    function mkLabelH(text, x, y, z, phase, kind, rv) { var l = mkLabel(text, -z, y, x, phase, kind); l.rv = rv; return l; }
+    function mkLabelH(text, x, y, z, phase, kind, rv, pl) { var l = mkLabel(text, -z, y, x, phase, kind); l.rv = rv; l.pl = pl; return l; }
     var labels = [
       mkLabelH("Mamang Judy's room", -1.5, 1, -2.5, 4, 'room'), mkLabelH('CR', -2, 1, 0.25, 4, 'room'), mkLabelH('Hall', 0, 1, 0.25, 5, 'room'),
       mkLabelH('Sala', -1.25, 1, 2.75, 5, 'room'), mkLabelH('Kitchen', 1.75, 1, 2.75, 5, 'room'), mkLabelH("Jumil's room", 1.5, 1, -2.5, 6, 'room'),
@@ -1022,15 +1306,26 @@ html,body{margin:0}
       mkLabelH('Short porch roof, built last', -4.9, 2.95, 0, 6, 'always', [3]), mkLabelH('Short roof, built last', 0, 2.95, 5.9, 6, 'always', [4]),
       mkLabelH('Concrete beam', -3, 2.62, -2.2, 2, 'walk'), mkLabelH('Concrete post', -3, 1.5, 0, 2, 'walk'), mkLabelH('Roof frame', 0, 3.5, -1.85, 3, 'walk')
     ];
+    labels.slice(0, 7).forEach(function (l) { l.pl = [1]; });
+    (function () {
+      var P2 = [2];
+      [["Mamang Judy's room", -1.75, -0.2, 4], ["Judy's CR", -1.75, -3.1, 4], ['Corridor', 0, -1.7, 5], ['Sala', -1.5, 2.9, 5], ["Jumil's room", 1.75, 0.35, 6], ["Yda Jane's room", 1.75, -2.55, 6], ["Jumil's CR", 3.8, -0.3, 6], ["Yda's CR", 3.8, -3.0, 6]].forEach(function (r) {
+        labels.push(mkLabelH(r[0], r[1], 1, r[2], r[3], 'room', null, P2));
+      });
+      [['Water tank', -5.6, 3.9, -3.1, 4, 'water'], ['Water tank', 5.5, 3.9, -1.65, 6, 'water'], ['Septic 2', 7.6, 0.6, -1.9, 6, 'waste'], ['Future kitchen', 0.7, 0.3, -5.25, 6], ['Future laundry and CR', 3.8, 0.3, -5.1, 6], ['Future porch or parking', 0, 0.3, 5.1, 6]].forEach(function (r) {
+        var l = mkLabelH(r[0], r[1], r[2], r[3], r[4], 'always', null, P2); l.layer = r[5]; labels.push(l);
+      });
+    })();
 
     /* state and controls */
     var phase = 2, inside = false, finish = 'block', mode = 'orbit', popping = [];
+    var UT = { water: false, waste: false, elec: false, future: true };
     var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var auto = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var DEF = { theta: -0.6, phi: 1.02, dist: 23 };
     var theta = DEF.theta, phi = DEF.phi, dist = DEF.dist, sized = false;
     var target = new THREE.Vector3(-4.2, 1.2, 0);
-    var SPOTS = [
+    var SPOTS_A = [
       { label: 'Along the beam', x: -2.6, y: 1.6, z: 3.6, yaw: 0, pitch: 0.35 },
       { label: "Mamang Judy's room", x: -2.6, y: 1.55, z: -3.5, yaw: -2.33, pitch: 0.3 },
       { label: 'Hall', x: 0, y: 1.55, z: -0.8, yaw: 3.14, pitch: 0.25 },
@@ -1038,11 +1333,21 @@ html,body{margin:0}
       { label: "Jumil's room", x: 2.6, y: 1.55, z: -3.5, yaw: 2.33, pitch: 0.3 },
       { label: "Yda Jane's room", x: 2.6, y: 1.55, z: 1.2, yaw: 0.63, pitch: 0.3 }
     ];
-    SPOTS = SPOTS.map(function (q) { return { label: q.label, x: -q.z, y: q.y, z: q.x, yaw: q.yaw - Math.PI / 2, pitch: q.pitch }; });
+    var SPOTS2_A = [
+      { label: 'Along the beam', x: -2.6, y: 1.6, z: 3.6, yaw: 0, pitch: 0.35 },
+      { label: "Mamang Judy's room", x: -1.0, y: 1.55, z: 1.3, yaw: 0.93, pitch: 0.3 },
+      { label: 'Corridor', x: 0.1, y: 1.55, z: 1.4, yaw: 0, pitch: 0.2 },
+      { label: 'Sala', x: -1.8, y: 1.55, z: 3.5, yaw: -0.76, pitch: 0.25 },
+      { label: "Jumil's room", x: 1.0, y: 1.55, z: 1.3, yaw: -1.5, pitch: 0.3 },
+      { label: "Yda Jane's room", x: 1.0, y: 1.55, z: -3.4, yaw: -2.28, pitch: 0.3 }
+    ];
+    function mapSp(a) { return a.map(function (q) { return { label: q.label, x: -q.z, y: q.y, z: q.x, yaw: q.yaw - Math.PI / 2, pitch: q.pitch }; }); }
+    var SPOTS1 = mapSp(SPOTS_A), SPOTS2 = mapSp(SPOTS2_A), SPOTS = PLAN === 2 ? SPOTS2 : SPOTS1;
     var spot = SPOTS[0], wx = 0, wy = 0, wz = 0, yaw = 0, pitch = 0, fovWalk = 72;
     var lamp = new THREE.PointLight(0xfff4e0, 0.55, 14); lamp.visible = false; scene.add(lamp);
     var spotsEl = document.getElementById('spots');
-    spotsEl.innerHTML = SPOTS.map(function (s, i) { return '<button type="button" data-spot="' + i + '" aria-pressed="false">' + s.label + '</button>'; }).join('');
+    function buildSpotBtns() { spotsEl.innerHTML = SPOTS.map(function (s, i) { return '<button type="button" data-spot="' + i + '" aria-pressed="false">' + s.label + '</button>'; }).join(''); }
+    buildSpotBtns();
     var captions = {
       2: 'Phase 2. The concrete posts and the beams on top. The three posts on the north side are tall, 3.8 m, and the three on the south side are low, 2.7 m, so the roof can slope down to the south.',
       3: 'Phase 3. A single slope roof, high on the north side and low on the south side. Rain runs to one gutter on the south, with a downspout at each end. Ribbed metal cladding closes the east and west ends. There are no walls yet.',
@@ -1056,7 +1361,17 @@ html,body{margin:0}
       3: 'Version 3. The Yolanda style. The long roof falls south, with a short porch roof over the north entrance, built last.',
       4: 'Version 4. The high end of the long roof faces the old house on the west. The roof falls east, away from it. A short, lower roof sits under the high edge, on the west end.'
     };
+    var CAP2 = {
+      4: "Plan 2, Phase 4. Mamang Judy's room and her CR at the north east corner, built first. The septic tank is behind the CR and the water tank stands outside the north wall. A small high window keeps the CR private and lets the steam out. Mamang Judy can move in.",
+      5: 'Plan 2, Phase 5. The sala, the corridor, the main door on the north side at the west end, and the west and east doors. The sala is also the walkway, so there is no hallway.',
+      6: "Plan 2, Phase 6 and later. Jumil's room and Yda Jane's room, each with its own CR outside the south wall. The south water tank stands between the two CRs and a second septic tank takes their waste. The gold boxes are the kitchen, the laundry CR and the west porch for later."
+    };
+    var PLNOTE = {
+      1: 'Plan 1. The original layout, with the hall in the middle and the kitchen inside. The materials list and prices are made for this plan.',
+      2: 'Plan 2. The new layout, with three bedrooms, one for each of us. Mamang Judy has the biggest room with her own CR. Jumil and Yda Jane each have a CR outside the south wall. The kitchen, laundry and porch come later. Use the buttons below to see the water pipes, the waste pipes and the wiring.'
+    };
     function capFor(p) {
+      if (PLAN === 2 && p >= 4) return CAP2[p] + ((UT.water || UT.waste || UT.elec) ? '' : ' Press a button under the plan buttons to see the pipes and the wiring.');
       var c = captions[p], pt = ' The short porch roof over the north entrance is built last, in Phase 6 or in a later project.';
       if (RV === 1) {
         if (p === 2) c = 'Phase 2. The concrete posts and the beams on top. All six posts are the same height, 2.7 m.';
@@ -1078,7 +1393,7 @@ html,body{margin:0}
     function apply() {
       var nowMs = performance.now();
       parts.forEach(function (p) {
-        var u = p.userData, pv = u.phase <= phase && (!u.rv || u.rv.indexOf(RV) >= 0);
+        var u = p.userData, pv = u.phase <= phase && (!u.rv || u.rv.indexOf(RV) >= 0) && (!u.pl || u.pl.indexOf(PLAN) >= 0) && (!u.layer || UT[u.layer]);
         if (u.by === undefined) {
           u.by = p.position.y;
           u.hh = (p.geometry && p.geometry.type === 'BoxGeometry' && !p.rotation.x && !p.rotation.z) ? p.geometry.parameters.height / 2 : 0;
@@ -1089,7 +1404,7 @@ html,body{margin:0}
         if (u.wall) p.material = finish === 'clad' ? cladWallMat : wallMat;
       });
       labels.forEach(function (r) {
-        var show = r.phase <= phase && (!r.rv || r.rv.indexOf(RV) >= 0) && (r.kind === 'always' || (r.kind === 'room' && (inside || mode === 'walk')) || (r.kind === 'walk' && mode === 'walk'));
+        var show = r.phase <= phase && (!r.rv || r.rv.indexOf(RV) >= 0) && (!r.pl || r.pl.indexOf(PLAN) >= 0) && (!r.layer || UT[r.layer]) && (r.kind === 'always' || (r.kind === 'room' && (inside || mode === 'walk')) || (r.kind === 'walk' && mode === 'walk'));
         r.el.hidden = !show;
       });
       Array.prototype.forEach.call(document.querySelectorAll('#phases button'), function (b) {
@@ -1102,6 +1417,8 @@ html,body{margin:0}
       press('fBlock', finish === 'block'); press('fClad', finish === 'clad');
       Array.prototype.forEach.call(document.querySelectorAll('#roofv button'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-rv')) === RV)); });
       Array.prototype.forEach.call(document.querySelectorAll('#roofc button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rc') === SCHEME)); });
+      Array.prototype.forEach.call(document.querySelectorAll('#planv button'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-pl')) === PLAN)); });
+      Array.prototype.forEach.call(document.querySelectorAll('#utl button'), function (b) { b.setAttribute('aria-pressed', String(!!UT[b.getAttribute('data-ut')])); });
       spotsEl.hidden = mode !== 'walk';
       document.getElementById('caption').textContent = capFor(phase);
     }
@@ -1135,6 +1452,31 @@ html,body{margin:0}
       var b = e.target.closest('button'); if (!b) return;
       if (phase < 3) phase = 6;
       setRV(Number(b.getAttribute('data-rv')));
+    });
+    function setPlan(n) {
+      PLAN = n; window.__bkPlan = n;
+      try { localStorage.setItem('bk_plan', String(n)); } catch (e) {}
+      ROOMS = n === 2 ? ROOMS_2 : ROOMS_1;
+      hoverRoom = null; hlTarget = 0; hl.visible = false;
+      SPOTS = n === 2 ? SPOTS2 : SPOTS1; spot = SPOTS[0]; buildSpotBtns();
+      Array.prototype.forEach.call(document.querySelectorAll('[data-pls]'), function (nn) { nn.hidden = nn.getAttribute('data-pls').split(' ').indexOf(String(n)) < 0; });
+      document.getElementById('utl').hidden = n !== 2;
+      var pn = document.getElementById('plnote'); if (pn) pn.textContent = PLNOTE[n];
+      try { window.dispatchEvent(new CustomEvent('bk-plan', { detail: n })); } catch (e) {}
+      if (mode === 'walk') goSpot(spot);
+      apply(); buildHeat(); updateSun();
+    }
+    document.getElementById('planv').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (phase < 4) phase = 6;
+      setPlan(Number(b.getAttribute('data-pl')));
+    });
+    document.getElementById('utl').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      var k = b.getAttribute('data-ut'); UT[k] = !UT[k];
+      if (UT[k]) { if (phase < 4) phase = 6; inside = true; if (mode === 'orbit') auto = false; }
+      try { window.dispatchEvent(new CustomEvent('bk-ut', { detail: { water: UT.water, waste: UT.waste, elec: UT.elec } })); } catch (e2) {}
+      apply();
     });
     document.getElementById('roofc').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (b) setScheme(b.getAttribute('data-rc'));
@@ -1276,7 +1618,7 @@ html,body{margin:0}
       var o = OVH[f], drop = o[0] * Math.tan(sn.alt) / Math.max(0.05, Math.cos(d * DEG)) - o[1], shade = Math.max(0, Math.min(1, drop / 2.82));
       return Math.cos(sn.alt) * Math.cos(d * DEG) * (1 - shade);
     }
-    var ROOMS = [
+    var ROOMS_1 = [
       { id: 'mom', name: "Mamang Judy's room", r: [-3, 0, -4, -1], ph: 4, size: '3.0 x 3.0 m, 9 sq m', f: ['N', 'E'], note: 'The coolest corner. Its walls face north and east.' },
       { id: 'cr', name: 'CR', r: [-3, -1, -1, 1.5], ph: 4, size: '2.0 x 2.5 m, 5 sq m', f: ['N'], note: 'Next to the room of Mamang Judy. One wall faces north.' },
       { id: 'hall', name: 'Hall', r: [-1, 1, -1, 1.5], ph: 5, size: '2.0 x 2.5 m, 5 sq m', f: [], note: 'Inside the house. Carries the breeze from the sala to the rooms.' },
@@ -1285,7 +1627,16 @@ html,body{margin:0}
       { id: 'sala', name: 'Sala', r: [-3, 0.5, 1.5, 4], ph: 5, size: '3.5 x 2.5 m, 9 sq m', f: ['N', 'W'], note: 'The main door is on the north wall. The west wall takes the afternoon sun.' },
       { id: 'kitchen', name: 'Kitchen', r: [0.5, 3, 1.5, 4], ph: 5, size: '2.5 x 2.5 m, 6 sq m', f: ['S', 'W'], note: 'The west and south walls take the heat, away from the bedrooms.' }
     ];
-    var HEAT_ROOMS = ['mom', 'yda', 'jumil', 'sala', 'kitchen', 'cr'].map(function (id) { return ROOMS.filter(function (q) { return q.id === id; })[0]; });
+    var ROOMS_2 = [
+      { id: 'mom', name: "Mamang Judy's room", r: [-3, -0.5, -2.2, 1.8], ph: 4, size: 'about 4.0 x 2.5 m, 10 sq m', f: ['N'], note: 'The biggest room. One wall faces north, the coolest side.' },
+      { id: 'cr', name: "Mamang Judy's CR", r: [-3, -0.5, -4, -2.2], ph: 4, size: 'about 1.8 x 2.5 m, 4.5 sq m', f: ['N', 'E'], note: 'At the north east corner, next to the septic tank and the water tank.' },
+      { id: 'hall', name: 'Corridor', r: [-0.5, 0.5, -4, 1.8], ph: 5, size: 'about 1.0 x 5.8 m', f: ['E'], note: 'It is the walkway to the three rooms. The east door at the end gives air.' },
+      { id: 'yda', name: "Yda Jane's room", r: [0.5, 3, -4, -1.1], ph: 6, size: 'about 2.9 x 2.5 m, 7 sq m', f: ['S', 'E'], note: 'A bed and a closet 0.6 m deep fit along one wall. The CR is outside the south wall.' },
+      { id: 'jumil', name: "Jumil's room", r: [0.5, 3, -1.1, 1.8], ph: 6, size: 'about 2.9 x 2.5 m, 7 sq m', f: ['S'], note: 'A bed and a closet 0.6 m deep fit along one wall. The CR is outside the south wall.' },
+      { id: 'sala', name: 'Sala', r: [-3, 3, 1.8, 4], ph: 5, size: 'about 6.0 x 2.2 m, 13 sq m', f: ['N', 'S', 'W'], note: 'The main door is on the north wall at the west end. It is also the walkway to the corridor.' }
+    ];
+    var ROOMS = PLAN === 2 ? ROOMS_2 : ROOMS_1;
+    function heatRooms() { return (PLAN === 2 ? ['mom', 'yda', 'jumil', 'sala', 'cr'] : ['mom', 'yda', 'jumil', 'sala', 'kitchen', 'cr']).map(function (id) { return ROOMS.filter(function (q) { return q.id === id; })[0]; }); }
     function roomAt(x, z) {
       for (var i = 0; i < ROOMS.length; i++) { var q = ROOMS[i].r; if (x >= q[0] - 0.25 && x <= q[1] + 0.25 && z >= q[2] - 0.25 && z <= q[3] + 0.25) return ROOMS[i]; }
       return null;
@@ -1347,7 +1698,7 @@ html,body{margin:0}
       var h = '<div class="hm-row hm-head" aria-hidden="true"><span class="hm-name"></span>';
       for (var hr = 6; hr <= 18; hr++) h += '<span class="hm-t">' + ((hr - 6) % 3 === 0 ? ((hr % 12 || 12) + (hr >= 12 ? 'p' : 'a')) : '') + '</span>';
       h += '<span class="hm-n"></span></div>';
-      HEAT_ROOMS.forEach(function (rm) {
+      heatRooms().forEach(function (rm) {
         var cells = '', n = 0;
         for (var hr = 6; hr <= 18; hr++) {
           var rs = roomSun(rm, solar(hr, seasonDoy)); if (rs.lv) n++;
@@ -1485,7 +1836,7 @@ html,body{margin:0}
       }
     }
     setSeason(0);
-    resize(); setScheme(SCHEME); setRV(RV); requestAnimationFrame(frame);
+    resize(); setScheme(SCHEME); setPlan(PLAN); setRV(RV); requestAnimationFrame(frame);
   } catch (err) {
     var n = document.getElementById('nogl'); n.textContent = '3D view error: ' + err.message; n.hidden = false;
   }
@@ -1497,7 +1848,7 @@ html,body{margin:0}
   var svg = document.getElementById('sitePlan'); if (!svg) return;
   var NS = 'http://www.w3.org/2000/svg', NORTHW = 24, K = 8;
   function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-  var ROOMS = [
+  var ROOMS_1 = [
     { id: 'mom', n: "Mamang Judy's room", s: 'Mamang Judy', r: [-3, 0, -4, -1], c: 'r1', note: '3.0 x 3.0 m. The coolest corner, walls face north and east.' },
     { id: 'cr', n: 'CR', s: 'CR', r: [-3, -1, -1, 1.5], c: 'r2', note: '2.0 x 2.5 m. One wall faces north.' },
     { id: 'hall', n: 'Hall', s: 'Hall', r: [-1, 1, -1, 1.5], c: 'r3', note: '2.0 x 2.5 m. Carries the breeze from the sala to the rooms.' },
@@ -1512,25 +1863,40 @@ html,body{margin:0}
     S: { n: 'south long wall', b: 204, roof: 'Low side of the roof, 2.7 m. Deep overhang 0.9 m, the rain gutter, low posts.', rooms: ["Jumil's room", "Yda Jane's room", 'Kitchen'] },
     W: { n: 'west end wall', b: 294, roof: 'Roof overhang 0.8 m to shade the hot afternoon sun.', rooms: ['Sala', 'Kitchen'] }
   };
+  var ROOMS_2 = [
+    { id: 'mom', n: "Mamang Judy's room", s: 'Mamang Judy', r: [-3, -0.5, -2.2, 1.8], c: 'r1', note: 'About 4.0 x 2.5 m. The biggest room. One wall faces north.' },
+    { id: 'cr', n: "Mamang Judy's CR", s: 'CR', r: [-3, -0.5, -4, -2.2], c: 'r2', note: 'About 1.8 x 2.5 m, at the north east corner, next to the septic tank.' },
+    { id: 'hall', n: 'Corridor', s: 'Hall', r: [-0.5, 0.5, -4, 1.8], c: 'r3', note: 'About 1.0 x 5.8 m. The walkway to the three rooms. The east door at the end is for the kitchen later.' },
+    { id: 'yda', n: "Yda Jane's room", s: 'Yda Jane', r: [0.5, 3, -4, -1.1], c: 'r4', note: 'About 2.9 x 2.5 m. Her own CR is outside the south wall.' },
+    { id: 'jumil', n: "Jumil's room", s: 'Jumil', r: [0.5, 3, -1.1, 1.8], c: 'r5', note: 'About 2.9 x 2.5 m. His own CR is outside the south wall.' },
+    { id: 'sala', n: 'Sala', s: 'Sala', r: [-3, 3, 1.8, 4], c: 'r6', note: 'About 6.0 x 2.2 m. The main door is on the north wall. It is also the walkway to the corridor.' }
+  ];
+  var ROOMS = ROOMS_1;
+  var SIDE_ROOMS = {
+    1: { N: ["Mamang Judy's room", 'CR', 'Sala and the main door'], E: ["Mamang Judy's room", "Jumil's room"], S: ["Jumil's room", "Yda Jane's room", 'Kitchen'], W: ['Sala', 'Kitchen'] },
+    2: { N: ["Mamang Judy's room", "Mamang Judy's CR", 'Sala and the main door'], E: ["Mamang Judy's CR", 'Corridor and the east door', "Yda Jane's room"], S: ["Yda Jane's room and her CR", "Jumil's room and his CR", 'Sala'], W: ['Sala', 'West door'] }
+  };
   var wlEls = [], postEls = [], arrowNS = [], arrowW = [], porchEls = [], shortEls = [];
   var root = el('g', { id: 'planZoom' }, svg), rot = el('g', { id: 'planRot' }, root), labs = [];
+  var g1 = el('g', { id: 'pl1' }, rot), g2 = el('g', { id: 'pl2' }, rot);
   /* rooms */
-  ROOMS.forEach(function (q) {
+  function drawRooms(list, par) { list.forEach(function (q) {
     var x0 = -q.r[3] * K, x1 = -q.r[2] * K, y0 = q.r[0] * K, y1 = q.r[1] * K;
-    var g = el('g', { 'data-room': q.id, 'class': 'rm ' + q.c, tabindex: '0', role: 'button', 'aria-label': q.n }, rot);
+    var g = el('g', { 'data-room': q.id, 'class': 'rm ' + q.c, tabindex: '0', role: 'button', 'aria-label': q.n }, par);
     el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, g);
     var t = el('text', { x: (x0 + x1) / 2, y: (y0 + y1) / 2, 'class': 'rn' }, g); t.textContent = q.s; labs.push({ e: t, x: (x0 + x1) / 2, y: (y0 + y1) / 2 });
-  });
-  el('rect', { x: -32, y: -24, width: 64, height: 48, 'class': 'walls' }, rot);
-  el('line', { x1: -32, y1: -24, x2: -12, y2: -24, 'class': 'doorgap' }, rot);
-  var dl = el('text', { x: -22, y: -27.2, 'class': 'tag door' }, rot); dl.textContent = 'Door'; labs.push({ e: dl, x: -22, y: -27.2 });
+  }); }
+  drawRooms(ROOMS_1, g1);
+  el('rect', { x: -32, y: -24, width: 64, height: 48, 'class': 'walls' }, g1);
+  el('line', { x1: -32, y1: -24, x2: -12, y2: -24, 'class': 'doorgap' }, g1);
+  var dl = el('text', { x: -22, y: -27.2, 'class': 'tag door' }, g1); dl.textContent = 'Door'; labs.push({ e: dl, x: -22, y: -27.2 });
   /* posts, numbered clockwise from the north east corner */
   [[32, -24], [0, -24], [-32, -24], [-32, 24], [0, 24], [32, 24]].forEach(function (p, i) {
     var g = el('g', { 'class': 'post ' + (p[1] < 0 ? 'tall' : 'low') }, rot); var cc = el('circle', { cx: p[0], cy: p[1], r: p[1] < 0 ? 3.8 : 3.0 }, g); postEls.push({ g: g, c: cc });
     var t = el('text', { x: p[0], y: p[1] }, g); t.textContent = String(i + 1); labs.push({ e: t, x: p[0], y: p[1] });
   });
   /* septic tank at the north east corner, with the pipe from the CR. Away from the entrance */
-  el('polyline', { points: '-2,-24 -2,-27.5 41.6,-27.5 41.6,-29.7', 'class': 'sepipe' }, rot);
+  el('polyline', { points: '-2,-24 -2,-27.5 41.6,-27.5 41.6,-29.7', 'class': 'sepipe' }, g1);
   el('rect', { x: 36.6, y: -41.2, width: 10, height: 12, 'class': 'septic' }, rot);
   var sp = el('text', { x: 41.6, y: -35, 'class': 'rtag sepl' }, rot); sp.textContent = 'Septic'; labs.push({ e: sp, x: 41.6, y: -35 });
   /* the roof slope: high on the north, low on the south */
@@ -1552,6 +1918,65 @@ html,body{margin:0}
   [['North wall, high 3.8 m', 'faces 24°', 0, -33], ['South wall, low 2.7 m', 'faces 204°', 0, 36], ['East end', 'faces 114°', 50, 0], ['West end', 'faces 294°', -50, 0]].forEach(function (w) {
     var t = el('text', { x: w[2], y: w[3], 'class': 'wl' }, rot); t.innerHTML = '<tspan x="' + w[2] + '" dy="0">' + w[0] + '</tspan><tspan x="' + w[2] + '" dy="3.6" class="sm">' + w[1] + '</tspan>'; labs.push({ e: t, x: w[2], y: w[3] }); wlEls.push(t);
   });
+  /* ===== Plan 2 drawing: rooms, walls from the 3D model, CRs, tanks, pipes and wiring ===== */
+  var gW, gS, gE;
+  (function () {
+    var UT2 = window.__bkUT, W2 = window.__bkW2 || []; if (!UT2) return;
+    drawRooms(ROOMS_2, g2);
+    [[-0.9, 0.3], [-3.6, -2.4]].forEach(function (cz) { el('rect', { x: -cz[1] * K, y: 3 * K, width: (cz[1] - cz[0]) * K, height: 1.6 * K, 'class': 'ens' }, g2); });
+    UT2.ghosts.forEach(function (q, i) {
+      el('rect', { x: -q.z1 * K, y: q.x0 * K, width: (q.z1 - q.z0) * K, height: (q.x1 - q.x0) * K, 'class': 'ghostr' }, g2);
+      var nm = ['Kitchen later', 'Laundry CR later', 'Porch later'][i], cx = -(q.z0 + q.z1) / 2 * K, cy = i === 2 ? q.x0 * K + 5 : q.x1 * K - 3;
+      var gt = el('text', { x: cx, y: cy, 'class': 'rtag' }, g2); gt.textContent = nm; labs.push({ e: gt, x: cx, y: cy });
+    });
+    W2.forEach(function (w) {
+      var cls = w.ext ? 'w2' : 'w2 w2i', cur = w.t0, ops = w.ops.slice().sort(function (a, b) { return a.c - b.c; });
+      function ln(a, b, cl) {
+        if (b - a < 0.005) return;
+        if (w.axis === 'x') el('line', { x1: -w.c * K, y1: a * K, x2: -w.c * K, y2: b * K, 'class': cl }, g2);
+        else el('line', { x1: -a * K, y1: w.c * K, x2: -b * K, y2: w.c * K, 'class': cl }, g2);
+      }
+      ops.forEach(function (o) {
+        var lo = o.c - o.w / 2, hi = o.c + o.w / 2;
+        ln(cur, lo, cls); ln(lo, hi, o.t === 'win' ? 'w2win' : 'w2door'); cur = hi;
+      });
+      ln(cur, w.t1, cls);
+    });
+    function pt(q) { return (-q[1] * K).toFixed(2) + ',' + (q[0] * K).toFixed(2); }
+    gW = el('g', { style: 'display:none' }, g2); gS = el('g', { style: 'display:none' }, g2); gE = el('g', { style: 'display:none' }, g2);
+    UT2.water.forEach(function (p) { el('polyline', { points: p.pts.map(pt).join(' '), 'class': 'u-water' }, gW); });
+    UT2.waste.forEach(function (p) { el('polyline', { points: p.pts.map(pt).join(' '), 'class': 'u-waste' }, gS); });
+    UT2.vents.forEach(function (v) { el('circle', { cx: -v[1] * K, cy: v[0] * K, r: 1.1, 'class': 'sym-o' }, gS); });
+    var E = UT2.elec;
+    E.runs.forEach(function (r) { el('polyline', { points: r.pts.map(function (q) { return pt([q[0], q[1]]); }).join(' '), 'class': 'u-elec ' + r.cb.toLowerCase() }, gE); });
+    E.switches.forEach(function (q) { el('line', { x1: -q[4] * K, y1: q[3] * K, x2: -q[1] * K, y2: q[0] * K, 'class': 'u-elec' }, gE); });
+    E.outlets.forEach(function (q) { el('line', { x1: -q[6] * K, y1: q[5] * K, x2: -q[1] * K, y2: q[0] * K, 'class': 'u-elec ' + q[3].toLowerCase() }, gE); });
+    E.lights.forEach(function (q) { el('circle', { cx: -q[1] * K, cy: q[0] * K, r: 1.5, 'class': 'sym-l' }, gE); });
+    E.switches.forEach(function (q) { el('rect', { x: -q[1] * K - 0.9, y: q[0] * K - 0.9, width: 1.8, height: 1.8, 'class': 'sym-s' }, gE); });
+    E.outlets.forEach(function (q) { el('rect', { x: -q[1] * K - 0.8, y: q[0] * K - 0.8, width: 1.6, height: 1.6, 'class': 'sym-o' + (q[4] ? ' gf' : '') }, gE); });
+    el('rect', { x: -E.panel[1] * K - 1.4, y: E.panel[0] * K - 2, width: 2.6, height: 4, 'class': 'sym-p' }, gE);
+    var pn = el('text', { x: -E.panel[1] * K + 3, y: E.panel[0] * K + 6.5, 'class': 'rtag' }, gE); pn.textContent = 'Panel'; labs.push({ e: pn, x: -E.panel[1] * K + 3, y: E.panel[0] * K + 6.5 });
+    UT2.tanks.forEach(function (q) {
+      el('circle', { cx: -q.z * K, cy: q.x * K, r: 4, 'class': 'tankc' }, g2);
+      var tt = el('text', { x: -q.z * K, y: q.x * K + 0.9, 'class': 'rtag' }, g2); tt.textContent = 'Tank'; labs.push({ e: tt, x: -q.z * K, y: q.x * K + 0.9 });
+    });
+    UT2.septics.forEach(function (q) {
+      el('rect', { x: -q.z1 * K, y: q.x0 * K, width: (q.z1 - q.z0) * K, height: (q.x1 - q.x0) * K, 'class': 'sept2' }, g2);
+      var st2 = el('text', { x: -(q.z0 + q.z1) / 2 * K, y: (q.x0 + q.x1) / 2 * K + 1, 'class': 'rtag' }, g2); st2.textContent = q.n; labs.push({ e: st2, x: -(q.z0 + q.z1) / 2 * K, y: (q.x0 + q.x1) / 2 * K + 1 });
+    });
+  })();
+  function setUT(d) { if (!gW) return; gW.style.display = d.water ? '' : 'none'; gS.style.display = d.waste ? '' : 'none'; gE.style.display = d.elec ? '' : 'none'; }
+  function setPlanView(n) {
+    g1.style.display = n === 1 ? '' : 'none'; g2.style.display = n === 2 ? '' : 'none';
+    ROOMS = n === 2 ? ROOMS_2 : ROOMS_1;
+    Object.keys(SIDE_ROOMS[n]).forEach(function (k) { SIDES[k].rooms = SIDE_ROOMS[n][k]; });
+    Array.prototype.forEach.call(svg.querySelectorAll('.rm'), function (x) { x.classList.remove('sel'); });
+    if (typeof roomInfo !== 'undefined' && roomInfo) roomInfo.textContent = 'Tap a room on the plan to read about it.';
+    if (typeof describe === 'function' && typeof lineSel !== 'undefined') describe();
+    applyView && applyView();
+  }
+  window.addEventListener('bk-plan', function (e) { setPlanView(e.detail); });
+  window.addEventListener('bk-ut', function (e) { setUT(e.detail); });
   [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(function (c) {
     var a = (c[1] - NORTHW) * Math.PI / 180, x = Math.sin(a) * 60, y = -Math.cos(a) * 60;
     var t = el('text', { x: x, y: y, 'class': 'cl' + (c[0] === 'N' ? ' n' : '') }, rot); t.textContent = c[0]; labs.push({ e: t, x: x, y: y });
@@ -1615,6 +2040,7 @@ html,body{margin:0}
   }
   window.addEventListener('bk-rv', function (e) { setPlanRV(e.detail); });
   setPlanRV(window.__bkRV || 2);
+  setPlanView(window.__bkPlan || 2);
   var raf = 0;
   function tick() {
     raf = 0;
@@ -1688,7 +2114,7 @@ html,body{margin:0}
   var API_URL = 'https://script.google.com/macros/s/AKfycbyPR9PbKBwn3XBEN0gl8odaQQclHvUEghEBactUv7qFH9OE8L_Lb4WAWJ8DPZ6axiQv/exec';          /* paste the Web app URL from Apps Script between the quotes */
   var DEMO = /*DEMO*/false;             /* the demo build keeps everything on this device only */
   var SEED = /*SEED*/null;              /* sample materials, only inside the demo build */
-  var VERSION = '1.5.0', CREATED = 'October 24, 2026', UPDATED = 'November 28, 2026';
+  var VERSION = '1.6.0', CREATED = 'October 24, 2026', UPDATED = 'December 11, 2026';
   var PEOPLE = [{ id: 'mark', name: 'Mark Jumil' }, { id: 'yda', name: 'Yda Jane' }];
   var TITLES = ['Post footings', 'Concrete posts and beams', 'Roof over the whole house', "Mamang Judy's room, CR, septic tank and floor", 'Hall, sala and kitchen', "Jumil's room and Yda Jane's room"];
   var STATUS = [['todo', 'Not started'], ['buy', 'Buying materials'], ['build', 'Building'], ['done', 'Done']];
@@ -2053,6 +2479,7 @@ html,body{margin:0}
     var sups = SR().map(function (i) { return '<div class="supin s' + (i + 1) + '"><span class="badge">' + (i + 1) + '</span><input data-sup="' + i + '" value="' + esc(supName(i)) + '" aria-label="Name of supplier ' + (i + 1) + '">' + (NS() > 1 ? '<button type="button" class="supx" data-delsup="' + i + '" aria-label="Remove ' + esc(supName(i)) + '" title="Remove this supplier">×</button>' : '') + '</div>'; }).join('') + (NS() < 8 ? '<button type="button" class="supadd" id="addSup">+ Add supplier</button>' : '');
     $('v-mat').innerHTML =
       '<div class="pagehead"><h1>Materials</h1><p>Type what each phase needs. Then type the price from each supplier. Add or remove a supplier with the buttons at the top. The cheapest price lights up as you type.</p></div>' +
+      (window.__bkPlan === 2 ? '<p class="hint">The list and the prices are made for Plan 1. The posts, beams and roof are the same in Plan 2. The walls, floors, doors, windows, pipes and wires must be counted again for Plan 2.</p>' : '') +
       '<div class="sups" role="group" aria-label="Supplier names">' + sups + '</div>' +
       '<div class="phchips" id="phchips" role="group" aria-label="Choose a phase">' + chips + '</div>' +
       '<div class="mtools"><input type="search" id="mfilter" placeholder="Find an item" aria-label="Find an item"><span class="spacer"></span><button type="button" id="pasteBtn">Paste a list</button><button type="button" id="prtBtn">Print price sheet</button><button type="button" id="encBtn">Encode prices</button><button type="button" id="addItem" class="solid">Add item</button></div>' +
